@@ -1,0 +1,11 @@
+package be.kdg.programming3.mycompany.repository;
+
+
+import be.kdg.programming3.mycompany.domain.Developer;
+
+import java.util.List;
+
+public interface DeveloperRepository {
+    List<Developer> getAllDevelopers();
+    void addDeveloper(Developer developer);
+}
