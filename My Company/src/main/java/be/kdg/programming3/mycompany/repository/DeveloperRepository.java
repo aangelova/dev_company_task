@@ -8,4 +8,8 @@ import java.util.List;
 public interface DeveloperRepository {
     List<Developer> getAllDevelopers();
     void addDeveloper(Developer developer);
+<<<<<<< HEAD
+=======
+
+>>>>>>> 2b72c40 (week 5)
 }
