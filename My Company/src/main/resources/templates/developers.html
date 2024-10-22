@@ -2,7 +2,6 @@
 <html xmlns:th="http://www.thymeleaf.org" lang="en">
 <head>
   <title>All Developers</title>
-  <!-- Include Bootstrap using webjars -->
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
 </head>
 <body>
@@ -18,7 +17,6 @@
     </div>
   </div>
   <div class="row mt-4">
-    <!-- Use Thymeleaf to loop through the developers and create cards -->
     <div class="col-12 col-sm-6 col-md-4" th:each="developer : ${developers}">
       <div class="card">
         <img th:src="@{|/images/${developer.imageName}|}" class="card-img-top" alt="Developer Image">
@@ -35,7 +33,6 @@
 
 <div th:replace="/footer :: footer"></div>
 
-<!-- Bootstrap JavaScript -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
