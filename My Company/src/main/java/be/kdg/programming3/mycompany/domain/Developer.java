@@ -4,15 +4,6 @@ public class Developer {
     private String name;
     private int foundedYear;
     private String country;
-<<<<<<< HEAD
-
-    public Developer(String name, int foundedYear, String country) {
-        this.name = name;
-        this.foundedYear = foundedYear;
-        this.country = country;
-    }
-
-=======
     private String imageName;
 
 
@@ -36,41 +27,26 @@ public class Developer {
     }
 
 
->>>>>>> 2b72c40 (week 5)
     public String getName() {
         return name;
     }
 
-<<<<<<< HEAD
-=======
     public void setName(String name) {
         this.name = name;
     }
 
->>>>>>> 2b72c40 (week 5)
     public int getFoundedYear() {
         return foundedYear;
     }
 
-<<<<<<< HEAD
-=======
     public void setFoundedYear(int foundedYear) {
         this.foundedYear = foundedYear;
     }
 
->>>>>>> 2b72c40 (week 5)
     public String getCountry() {
         return country;
     }
 
-<<<<<<< HEAD
-    @Override
-    public String toString() {
-        return String.format("Developer{name='%s', foundedYear=%d, country='%s'}", name, foundedYear, country);
-    }
-}
-
-=======
     public void setCountry(String country) {
         this.country = country;
     }
@@ -84,4 +60,3 @@ public class Developer {
                 '}';
     }
 }
->>>>>>> 2b72c40 (week 5)

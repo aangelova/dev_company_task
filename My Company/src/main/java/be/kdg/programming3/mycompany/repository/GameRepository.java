@@ -6,10 +6,7 @@ import java.util.List;
 public interface GameRepository {
     List<Game> getAllGames();
     void addGame(Game game);
-<<<<<<< HEAD
-=======
 
 
 
->>>>>>> 2b72c40 (week 5)
 }
