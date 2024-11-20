@@ -1,52 +1,74 @@
 package be.kdg.programming3.mycompany.presentation;
 
 import be.kdg.programming3.mycompany.domain.Game;
+import be.kdg.programming3.mycompany.domain.GameGenre;
+import be.kdg.programming3.mycompany.presentation.session.SessionHistory;
+import be.kdg.programming3.mycompany.presentation.viewmodels.GameViewModel;
 import be.kdg.programming3.mycompany.service.GameService;
+import org.springframework.context.annotation.Lazy;
 import org.springframework.ui.Model;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
+import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
+import jakarta.validation.Valid;
 
+//import javax.servlet.http.HttpSession;
+import java.time.LocalDateTime;
+import java.util.LinkedList;
 import java.util.List;
-
-
-
 
 @Controller
 public class GameController {
     private final GameService gameService;
+    private final SessionHistory sessionHistory;
+
 
     @Autowired
-    public GameController(GameService gameService) {
+    public GameController(GameService gameService,SessionHistory sessionHistory) {
         this.gameService = gameService;
+        this.sessionHistory = sessionHistory;
     }
 
     @GetMapping("/addgame")
     public String showAddGameForm(Model model) {
-        model.addAttribute("game", new Game());
+        sessionHistory.addPage("Add Game Form");
+        model.addAttribute("game", new GameViewModel());
         return "addgame";
     }
 
-
     @PostMapping("/addgame")
-    public String addGame(@ModelAttribute Game game) {
-        System.out.println("Adding game: " + game); // Debug log
-        if (game.getName() == null || game.getName().isEmpty()) {
-            System.out.println("Error: Name is not being set correctly!");
+    public String addGame(@ModelAttribute("game") @Valid GameViewModel gameViewModel, BindingResult bindingResult) {
+        if (bindingResult.hasErrors()) {
+            System.out.println("Validation errors found: " + bindingResult.getAllErrors());
+            sessionHistory.addPage("Add Game Form - Validation Errors");
+            return "addgame";
         }
-        if (game.getReleaseDate() == null) {
-            System.out.println("Error: Release date is not being set correctly!");
+
+        Game game = new Game();
+        game.setName(gameViewModel.getName());
+        game.setReleaseDate(gameViewModel.getReleaseDate());
+        game.setPrice(gameViewModel.getPrice());
+        try {
+            GameGenre genre = GameGenre.valueOf(gameViewModel.getGenre().toUpperCase());
+            game.setGenre(genre);
+        } catch (IllegalArgumentException e) {
+            System.out.println("Error: Invalid genre value provided");
+            bindingResult.rejectValue("genre", "error.genre", "Invalid genre value provided");
+            sessionHistory.addPage("Add Game Form - Invalid Genre");
+            return "addgame";
         }
-        if (game.getGenre() == null) {
-            System.out.println("Error: Genre is not being set correctly!");
-        }
+
+        game.setImageName(gameViewModel.getImageName());
+        System.out.println("Adding game: " + game);
         gameService.addGame(game);
+        sessionHistory.addPage("Game Added: " + game.getName());
         return "redirect:/games";
     }
 
-
     @GetMapping("/games")
     public String getAllGames(Model model) {
+        sessionHistory.addPage("Games Page");
         List<Game> games = gameService.getAllGames();
         games.forEach(game -> System.out.println("Game: " + game.getName() + ", Image: " + game.getImageName()));
         model.addAttribute("games", games);
@@ -60,28 +82,12 @@ public class GameController {
                               Model model) {
         System.out.println("Filter criteria - Genre: " + genre + ", Year: " + releaseYear + ", Price: " + price);
         List<Game> filteredGames = gameService.filterGames(genre, releaseYear, price);
+        sessionHistory.addPage("Filtered Games");
         model.addAttribute("games", filteredGames);
         return "games";
     }
 
-    @Controller
-    public class HomeController {
-        @GetMapping("/")
-        public String home() {
-            return "redirect:/games";
-        }
 
 
-        @GetMapping("/games/{id}")
-        public String getGameDetails(@PathVariable("id") int id, Model model) {
-            Game game = gameService.getGameById(id);
-            if (game == null) {
-                return "redirect:/games";
-            }
-            model.addAttribute("game", game);
-            return "gamedetails";
-        }
 
-
-    }
 }

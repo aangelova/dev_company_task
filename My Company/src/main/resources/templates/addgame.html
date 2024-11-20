@@ -21,30 +21,35 @@
 
         <div class="mb-3">
           <label for="name" class="form-label" th:text="#{addgame.nameLabel}">Game Name</label>
-          <input type="text" class="form-control" id="name" th:field="*{name}" th:placeholder="#{addgame.namePlaceholder}" required>
+          <input type="text" class="form-control" id="name" th:field="*{name}" th:placeholder="#{addgame.namePlaceholder}">
+          <div class="text-danger" th:if="${#fields.hasErrors('name')}" th:errors="*{name}"></div>
         </div>
 
         <div class="mb-3">
           <label for="releaseDate" class="form-label" th:text="#{addgame.releaseDateLabel}">Release Date</label>
-          <input type="date" class="form-control" id="releaseDate" th:field="*{releaseDate}" required>
+          <input type="date" class="form-control" id="releaseDate" th:field="*{releaseDate}">
+          <div class="text-danger" th:if="${#fields.hasErrors('releaseDate')}" th:errors="*{releaseDate}"></div>
         </div>
 
         <div class="mb-3">
           <label for="price" class="form-label" th:text="#{addgame.priceLabel}">Price</label>
-          <input type="number" class="form-control" id="price" th:field="*{price}" th:placeholder="#{addgame.pricePlaceholder}" required>
+          <input type="number" class="form-control" id="price" th:field="*{price}" th:placeholder="#{addgame.pricePlaceholder}">
+          <div class="text-danger" th:if="${#fields.hasErrors('price')}" th:errors="*{price}"></div>
         </div>
 
         <div class="mb-3">
           <label for="genre" class="form-label" th:text="#{addgame.genreLabel}">Genre</label>
-          <select class="form-control" id="genre" th:field="*{genre}" required>
+          <select class="form-control" id="genre" th:field="*{genre}">
             <option value="" disabled selected th:text="#{addgame.genrePlaceholder}">Select a genre</option>
             <option th:each="genre : ${T(be.kdg.programming3.mycompany.domain.GameGenre).values()}" th:value="${genre}" th:text="${genre}"></option>
           </select>
+          <div class="text-danger" th:if="${#fields.hasErrors('genre')}" th:errors="*{genre}"></div>
         </div>
 
         <div class="mb-3">
           <label for="imageName" class="form-label" th:text="#{addgame.imageLabel}">Image File Name</label>
-          <input type="text" class="form-control" id="imageName" th:field="*{imageName}" th:placeholder="#{addgame.imagePlaceholder}" required>
+          <input type="text" class="form-control" id="imageName" th:field="*{imageName}" th:placeholder="#{addgame.imagePlaceholder}">
+          <div class="text-danger" th:if="${#fields.hasErrors('imageName')}" th:errors="*{imageName}"></div>
         </div>
 
         <button type="submit" class="btn btn-primary" th:text="#{addgame.submitButton}">Add Game</button>
