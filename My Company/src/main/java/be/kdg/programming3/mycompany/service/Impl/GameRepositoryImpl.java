@@ -4,11 +4,13 @@ import be.kdg.programming3.mycompany.domain.Game;
 import be.kdg.programming3.mycompany.repository.DataFactory;
 import be.kdg.programming3.mycompany.repository.GameRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
 
 @Repository
+@Profile("default")
 public class GameRepositoryImpl implements GameRepository {
 
     private final DataFactory dataFactory;

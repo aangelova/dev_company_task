@@ -28,6 +28,8 @@ dependencies {
     implementation("org.hibernate.validator:hibernate-validator:7.0.4.Final")
     implementation("org.springframework.boot:spring-boot-starter-validation")
     implementation("javax.servlet:javax.servlet-api:4.0.1")
+    implementation("org.springframework.boot:spring-boot-starter-jdbc")
+    runtimeOnly("com.h2database:h2")
 
 
 
