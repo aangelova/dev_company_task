@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+  <title th:text="#{developers.details}"></title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div th:replace="/navbar :: navbar"></div>
+<div class="container mt-5">
+  <div class="text-center">
+    <h2 class="mb-4"><span th:text="#{developers.details}"></span>: <span th:text="${developer.name}"></span></h2>
+    <img th:src="@{/images/{imageName}(imageName=${developer.imageName})}" alt="Developer Image" class="img-fluid mb-4" style="max-width: 300px;">
+    <p><strong th:text="#{developers.foundedYear}"></strong>: <span th:text="${developer.foundedYear}"></span></p>
+    <p><strong th:text="#{developers.country}"></strong>: <span th:text="${developer.country}"></span></p>
+  </div>
+
+  <hr>
+
+  <div class="text-center mt-5">
+    <h4 th:text="#{gamedetails.developers}"></h4>
+    <ul class="list-group list-group-flush mt-3">
+      <li class="list-group-item" th:each="game : ${games}">
+        <a th:href="@{/games/{id}(id=${game.id})}" th:text="${game.name}" class="text-decoration-none"></a>
+      </li>
+    </ul>
+  </div>
+</div>
+
+<div th:replace="/footer :: footer"></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

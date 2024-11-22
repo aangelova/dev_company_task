@@ -8,5 +8,12 @@ import java.util.List;
 public interface DeveloperService {
     List<Developer> getAllDevelopers();
     void addDeveloper(Developer developer);
+    void addGameToDeveloper(int developerId, int gameId);
+    void removeGameFromDeveloper(int developerId, int gameId);
+    Developer getDeveloperById(int id);
+    void deleteDeveloper(int id);
+
+
+
 
 }

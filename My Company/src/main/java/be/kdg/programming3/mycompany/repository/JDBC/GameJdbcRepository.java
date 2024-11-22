@@ -1,5 +1,6 @@
 package be.kdg.programming3.mycompany.repository.JDBC;
 
+import be.kdg.programming3.mycompany.domain.Developer;
 import be.kdg.programming3.mycompany.domain.Game;
 import be.kdg.programming3.mycompany.domain.GameGenre;
 import be.kdg.programming3.mycompany.repository.GameRepository;
@@ -35,10 +36,21 @@ public class GameJdbcRepository implements GameRepository {
         jdbcTemplate.update(sql, game.getName(), game.getReleaseDate(), game.getPrice(), game.getGenre().toString(), game.getImageName());
     }
 
-    private static class GameRowMapper implements RowMapper<Game> {
+    public void addGameToDeveloper(int gameId, int developerId) {
+        String sql = "INSERT INTO game_developer (game_id, developer_id) VALUES (?, ?)";
+        jdbcTemplate.update(sql, gameId, developerId);
+    }
+
+    public List<Developer> getDevelopersByGameId(int gameId) {
+        String sql = "SELECT d.* FROM developer d INNER JOIN game_developer gd ON d.id = gd.developer_id WHERE gd.game_id = ?";
+        return jdbcTemplate.query(sql,new DeveloperJdbcRepository.DeveloperRowMapper(), gameId);
+    }
+
+    public static class GameRowMapper implements RowMapper<Game> {
         @Override
         public Game mapRow(ResultSet rs, int rowNum) throws SQLException {
             Game game = new Game();
+            game.setId(rs.getInt("id"));
             game.setName(rs.getString("name"));
             game.setReleaseDate(rs.getDate("release_date").toLocalDate());
             game.setPrice(rs.getDouble("price"));
@@ -47,4 +59,13 @@ public class GameJdbcRepository implements GameRepository {
             return game;
         }
     }
+
+    @Override
+    public void deleteGame(int id) {
+        String sql = "DELETE FROM game WHERE id = ?";
+        jdbcTemplate.update(sql, id);
+        String deleteRelationsSql = "DELETE FROM game_developer WHERE game_id = ?";
+        jdbcTemplate.update(deleteRelationsSql, id);
+    }
+
 }

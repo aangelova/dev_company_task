@@ -33,6 +33,12 @@ public class GameRepositoryImpl implements GameRepository {
         System.out.println("Game added: " + game);
     }
 
+    @Override
+    public void deleteGame(int id) {
+        dataFactory.getGames().removeIf(game -> game.getId() == id);
+        System.out.println("Game deleted with ID: " + id);
+    }
+
 
 
 }

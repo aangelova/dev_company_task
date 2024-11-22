@@ -1,6 +1,7 @@
 package be.kdg.programming3.mycompany.repository.JDBC;
 
 import be.kdg.programming3.mycompany.domain.Developer;
+import be.kdg.programming3.mycompany.domain.Game;
 import be.kdg.programming3.mycompany.repository.DeveloperRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Profile;
@@ -34,10 +35,27 @@ public class DeveloperJdbcRepository implements DeveloperRepository {
         jdbcTemplate.update(sql, developer.getName(), developer.getFoundedYear(), developer.getCountry(), developer.getImageName());
     }
 
-    private static class DeveloperRowMapper implements RowMapper<Developer> {
+    public void addDeveloperToGame(int developerId, int gameId) {
+        String sql = "INSERT INTO game_developer (developer_id, game_id) VALUES (?, ?)";
+        jdbcTemplate.update(sql, developerId, gameId);
+    }
+
+    @Override
+    public void deleteDeveloper(int id) {
+        String sql = "DELETE FROM developer WHERE id = ?";
+        jdbcTemplate.update(sql, id);
+    }
+
+    public List<Game> getGamesByDeveloperId(int developerId) {
+        String sql = "SELECT g.* FROM game g INNER JOIN game_developer gd ON g.id = gd.game_id WHERE gd.developer_id = ? ";
+        return jdbcTemplate.query(sql, new GameJdbcRepository.GameRowMapper(), developerId);
+    }
+
+    public static class DeveloperRowMapper implements RowMapper<Developer> {
         @Override
         public Developer mapRow(ResultSet rs, int rowNum) throws SQLException {
             Developer developer = new Developer();
+            developer.setId(rs.getInt("id"));
             developer.setName(rs.getString("name"));
             developer.setFoundedYear(rs.getInt("founded_year"));
             developer.setCountry(rs.getString("country"));
@@ -45,4 +63,12 @@ public class DeveloperJdbcRepository implements DeveloperRepository {
             return developer;
         }
     }
+
+    @Override
+    public Developer getDeveloperById(int id) {
+        String sql = "SELECT * FROM developer WHERE id = ?";
+        return jdbcTemplate.queryForObject(sql, new DeveloperRowMapper(), id);
+    }
+
+
 }

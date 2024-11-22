@@ -58,6 +58,8 @@
           <p class="card-text"><strong>Release Date:</strong> <span th:text="${game.releaseDate}"></span></p>
           <p class="card-text"><strong>Price:</strong> $<span th:text="${game.price}"></span></p>
           <a th:href="@{/games/{id}(id=${game.id})}" class="btn btn-primary mt-2" th:text="#{games.viewDetails}">View Details</a>
+          <a th:href="@{/games/delete/{id}(id=${game.id})}" class="btn btn-danger mt-2" th:text="#{games.delete}">Delete</a>
+
         </div>
       </div>
     </div>

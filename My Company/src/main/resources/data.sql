@@ -16,3 +16,18 @@ INSERT INTO game (name, release_date, price, genre, image_name) VALUES
 ('FIFA 06', '2005-09-30', 9.99, 'SPORTS', 'fifa_06.jpg'),
 ('Far Cry 3', '2012-11-29', 23.99, 'ACTION', 'far_cry_3.jpeg'),
 ('Microsoft Flight Simulator', '2020-08-18', 54.99, 'SIMULATION', 'microsoft_flight_simulator.jpg');
+
+
+INSERT INTO game_developer (game_id, developer_id) VALUES (1, 2);
+INSERT INTO game_developer (game_id, developer_id) VALUES (2, 1);
+INSERT INTO game_developer (game_id, developer_id) VALUES (3, 1);
+INSERT INTO game_developer (game_id, developer_id) VALUES (3, 3);
+INSERT INTO game_developer (game_id, developer_id) VALUES (4, 8);
+INSERT INTO game_developer (game_id, developer_id) VALUES (5, 6);
+INSERT INTO game_developer (game_id, developer_id) VALUES (5, 1);
+INSERT INTO game_developer (game_id, developer_id) VALUES (5, 4);
+INSERT INTO game_developer (game_id, developer_id) VALUES (6, 6);
+INSERT INTO game_developer (game_id, developer_id) VALUES (6, 8);
+INSERT INTO game_developer (game_id, developer_id) VALUES (7, 7);
+INSERT INTO game_developer (game_id, developer_id) VALUES (7, 5);
+INSERT INTO game_developer (game_id, developer_id) VALUES (7, 6);

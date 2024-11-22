@@ -9,6 +9,10 @@ public interface GameService {
     void addGame(Game game);
     List<Game> filterGames(String genre, Integer releaseYear, Double price);
     Game getGameById(int id);
+    void addDeveloperToGame(int gameId, int developerId);
+    void removeDeveloperFromGame(int gameId, int developerId);
+    void deleteGame(int id);
+
 }
 
 

@@ -6,6 +6,8 @@ import java.util.List;
 public interface GameRepository {
     List<Game> getAllGames();
     void addGame(Game game);
+    void deleteGame(int id);
+
 
 
 

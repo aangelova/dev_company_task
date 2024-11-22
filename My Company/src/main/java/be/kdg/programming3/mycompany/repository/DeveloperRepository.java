@@ -8,5 +8,9 @@ import java.util.List;
 public interface DeveloperRepository {
     List<Developer> getAllDevelopers();
     void addDeveloper(Developer developer);
+    Developer getDeveloperById(int id);
+    void deleteDeveloper(int id);
+
+
 
 }

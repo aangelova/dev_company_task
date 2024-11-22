@@ -1,16 +1,18 @@
 package be.kdg.programming3.mycompany.presentation;
 
 import be.kdg.programming3.mycompany.domain.Developer;
+import be.kdg.programming3.mycompany.domain.Game;
 import be.kdg.programming3.mycompany.presentation.session.SessionHistory;
 import be.kdg.programming3.mycompany.presentation.viewmodels.DeveloperViewModel;
+import be.kdg.programming3.mycompany.repository.GameDeveloperRepository;
 import be.kdg.programming3.mycompany.service.DeveloperService;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.context.annotation.Lazy;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import jakarta.validation.Valid;
 
@@ -23,14 +25,18 @@ import java.util.List;
 public class DeveloperController {
     private final DeveloperService developerService;
     private final SessionHistory sessionHistory;
+    private final GameDeveloperRepository gameDeveloperRepository;
+
 
 
 
     @Autowired
-    public DeveloperController(DeveloperService developerService, SessionHistory sessionHistory) {
+    public DeveloperController(DeveloperService developerService, SessionHistory sessionHistory, GameDeveloperRepository gameDeveloperRepository) {
         this.developerService = developerService;
         this.sessionHistory = sessionHistory;
+        this.gameDeveloperRepository = gameDeveloperRepository;
     }
+
 
 
     @GetMapping("/developers")
@@ -63,6 +69,24 @@ public class DeveloperController {
 
         developerService.addDeveloper(developer);
         sessionHistory.addPage("Developer Added: " + developer.getName());
+        return "redirect:/developers";
+    }
+
+
+    @GetMapping("/developers/{id}")
+    public String getDeveloperDetails(@PathVariable int id, Model model) {
+        Developer developer = developerService.getDeveloperById(id);
+        List<Game> games = gameDeveloperRepository.getGamesByDeveloperId(id);
+        sessionHistory.addPage("Developer Details Page");
+        model.addAttribute("developer", developer);
+        model.addAttribute("games", games);
+        return "developerdetails";
+    }
+
+
+    @GetMapping("/developers/delete/{id}")
+    public String deleteDeveloper(@PathVariable int id) {
+        developerService.deleteDeveloper(id);
         return "redirect:/developers";
     }
 

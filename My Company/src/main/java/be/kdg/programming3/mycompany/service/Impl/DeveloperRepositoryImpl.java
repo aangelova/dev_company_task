@@ -27,13 +27,32 @@ public class DeveloperRepositoryImpl implements DeveloperRepository {
         return dataFactory.getDevelopers();
     }
 
+    @Override
+    public void addDeveloper(Developer developer) {
+        if (developer.getId() == 0) {
+            developer.setId(dataFactory.getDevelopers().size() + 1);
+        }
+        dataFactory.getDevelopers().add(developer);
+    }
 
-
+    @Override
+    public Developer getDeveloperById(int id) {
+        return dataFactory.getDevelopers().stream()
+                .filter(developer -> developer.getId() == id)
+                .findFirst()
+                .orElse(null);
+    }
 
 
     @Override
-    public void addDeveloper(Developer developer) {
-        DataFactory.developers.add(developer);
+    public void deleteDeveloper(int id) {
+        dataFactory.getDevelopers().removeIf(developer -> developer.getId() == id);
     }
+
+
+//    @Override
+//    public void addDeveloper(Developer developer) {
+//        DataFactory.developers.add(developer);
+//    }
 
 }

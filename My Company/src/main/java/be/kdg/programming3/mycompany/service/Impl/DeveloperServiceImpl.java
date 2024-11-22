@@ -2,6 +2,7 @@ package be.kdg.programming3.mycompany.service.Impl;
 
 import be.kdg.programming3.mycompany.domain.Developer;
 import be.kdg.programming3.mycompany.repository.DeveloperRepository;
+import be.kdg.programming3.mycompany.repository.JDBC.GameDeveloperJdbcRepository;
 import be.kdg.programming3.mycompany.service.DeveloperService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -12,10 +13,12 @@ import java.util.List;
 public class DeveloperServiceImpl implements DeveloperService {
 
     private final DeveloperRepository developerRepository;
+    private final GameDeveloperJdbcRepository gameDeveloperRepository;
 
     @Autowired
-    public DeveloperServiceImpl(DeveloperRepository developerRepository) {
+    public DeveloperServiceImpl(DeveloperRepository developerRepository, GameDeveloperJdbcRepository gameDeveloperRepository) {
         this.developerRepository = developerRepository;
+        this.gameDeveloperRepository = gameDeveloperRepository;
     }
 
     @Override
@@ -28,4 +31,25 @@ public class DeveloperServiceImpl implements DeveloperService {
     public void addDeveloper(Developer developer) {
         developerRepository.addDeveloper(developer);
     }
+
+    @Override
+    public void addGameToDeveloper(int developerId, int gameId) {
+        gameDeveloperRepository.addGameToDeveloper(developerId, gameId);
+    }
+
+    @Override
+    public void removeGameFromDeveloper(int developerId, int gameId) {
+        gameDeveloperRepository.removeGameFromDeveloper(developerId, gameId);
+    }
+
+    @Override
+    public Developer getDeveloperById(int id) {
+        return developerRepository.getDeveloperById(id);
+    }
+
+    @Override
+    public void deleteDeveloper(int id) {
+        developerRepository.deleteDeveloper(id);
+    }
+
 }

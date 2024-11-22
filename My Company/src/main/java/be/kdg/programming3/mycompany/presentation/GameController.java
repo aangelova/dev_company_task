@@ -1,11 +1,13 @@
 package be.kdg.programming3.mycompany.presentation;
 
+import be.kdg.programming3.mycompany.domain.Developer;
 import be.kdg.programming3.mycompany.domain.Game;
 import be.kdg.programming3.mycompany.domain.GameGenre;
 import be.kdg.programming3.mycompany.presentation.session.SessionHistory;
 import be.kdg.programming3.mycompany.presentation.viewmodels.GameViewModel;
+import be.kdg.programming3.mycompany.repository.GameDeveloperRepository;
+import be.kdg.programming3.mycompany.repository.JDBC.GameJdbcRepository;
 import be.kdg.programming3.mycompany.service.GameService;
-import org.springframework.context.annotation.Lazy;
 import org.springframework.ui.Model;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
@@ -22,13 +24,19 @@ import java.util.List;
 public class GameController {
     private final GameService gameService;
     private final SessionHistory sessionHistory;
+    private final GameDeveloperRepository gameDeveloperRepository;
+
+//    private final GameDeveloperRepository gameDeveloperRepository;
+
 
 
     @Autowired
-    public GameController(GameService gameService,SessionHistory sessionHistory) {
+    public GameController(GameService gameService,SessionHistory sessionHistory,GameDeveloperRepository gameDeveloperRepository) {
         this.gameService = gameService;
         this.sessionHistory = sessionHistory;
+        this.gameDeveloperRepository = gameDeveloperRepository;
     }
+
 
     @GetMapping("/addgame")
     public String showAddGameForm(Model model) {
@@ -85,6 +93,24 @@ public class GameController {
         sessionHistory.addPage("Filtered Games");
         model.addAttribute("games", filteredGames);
         return "games";
+    }
+
+
+    @GetMapping("/games/{id}")
+    public String getGameDetails(@PathVariable int id, Model model) {
+        Game game = gameService.getGameById(id);
+        List<Developer> developers = gameDeveloperRepository.getDevelopersByGameId(id);
+        sessionHistory.addPage("Game Details Page");
+        model.addAttribute("game", game);
+        model.addAttribute("developers", developers);
+        return "gamedetails";
+    }
+
+
+    @GetMapping("/games/delete/{id}")
+    public String deleteGame(@PathVariable int id) {
+        gameService.deleteGame(id);
+        return "redirect:/games";
     }
 
 

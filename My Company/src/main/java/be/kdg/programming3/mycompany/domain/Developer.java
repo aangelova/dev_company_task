@@ -1,6 +1,19 @@
 package be.kdg.programming3.mycompany.domain;
 
 public class Developer {
+
+    private static int idCounter = 1;
+
+    private  int id;
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
     private String name;
     private int foundedYear;
     private String country;
@@ -10,6 +23,7 @@ public class Developer {
     public Developer() {}
 
     public Developer(String name, int foundedYear, String country,  String imageName) {
+        this.id=idCounter++;
         this.name = name;
         this.foundedYear = foundedYear;
         this.country = country;
@@ -54,6 +68,7 @@ public class Developer {
     @Override
     public String toString() {
         return "Developer{" +
+                "id=" + id +
                 "name='" + name + '\'' +
                 ", foundedYear=" + foundedYear +
                 ", country='" + country + '\'' +
