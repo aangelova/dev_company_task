@@ -1,12 +1,15 @@
 INSERT INTO developer (name, founded_year, country, image_name) VALUES
- ('Jacob', 1984, 'USA', 'dev_sample.jpg'),
- ('Jan', 1994, 'Poland', 'dev_sample.jpg'),
- ('Daan', 1999, 'Netherlands', 'dev_sample.jpg'),
- ('Noah', 1984, 'Belgium', 'dev_sample.jpg'),
- ('Alexander', 2000, 'Bulgaria', 'dev_sample.jpg'),
- ('Lucas', 2003, 'Denmark', 'dev_sample.jpg'),
- ('Matthew', 1997, 'Malta', 'dev_sample.jpg'),
- ('Hugo', 2001, 'Spain', 'dev_sample.jpg');
+ ('Jacob', 1998, 'USA', 'jacob.jpg'),
+ ('Anna', 1998, 'Norway', 'anna.jpg'),
+ ('Jan', 1999, 'Poland', 'jan.jpg'),
+ ('Daan', 1999, 'Netherlands', 'daan.jpg'),
+ ('Nina', 2004, 'Italy', 'nina.jpg'),
+ ('Noah', 2004, 'Belgium', 'noah.jpg'),
+ ('Lia', 2009, 'Netherlands', 'lia.jpg'),
+ ('Alexander', 2010, 'Bulgaria', 'alexander.jpg'),
+ ('Lucas', 2003, 'Denmark', 'lucas.jpg'),
+ ('Matthew', 1997, 'Malta', 'matthew.jpg'),
+ ('Hugo', 2001, 'Spain', 'hugo.jpg');
 
 INSERT INTO game (name, release_date, price, genre, image_name) VALUES
 ('Cyberpunk 2077', '2020-12-10', 59.99, 'RPG', 'cyberpunk2077.jpg'),
@@ -18,16 +21,19 @@ INSERT INTO game (name, release_date, price, genre, image_name) VALUES
 ('Microsoft Flight Simulator', '2020-08-18', 54.99, 'SIMULATION', 'microsoft_flight_simulator.jpg');
 
 
-INSERT INTO game_developer (game_id, developer_id) VALUES (1, 2);
-INSERT INTO game_developer (game_id, developer_id) VALUES (2, 1);
-INSERT INTO game_developer (game_id, developer_id) VALUES (3, 1);
-INSERT INTO game_developer (game_id, developer_id) VALUES (3, 3);
-INSERT INTO game_developer (game_id, developer_id) VALUES (4, 8);
-INSERT INTO game_developer (game_id, developer_id) VALUES (5, 6);
+INSERT INTO game_developer (game_id, developer_id) VALUES (1, 8);
+INSERT INTO game_developer (game_id, developer_id) VALUES (2, 8);
+INSERT INTO game_developer (game_id, developer_id) VALUES (2, 7);
+INSERT INTO game_developer (game_id, developer_id) VALUES (3, 5);
+INSERT INTO game_developer (game_id, developer_id) VALUES (3, 6);
+INSERT INTO game_developer (game_id, developer_id) VALUES (4, 1);
+INSERT INTO game_developer (game_id, developer_id) VALUES (4, 4);
+INSERT INTO game_developer (game_id, developer_id) VALUES (4, 10);
+INSERT INTO game_developer (game_id, developer_id) VALUES (5, 3);
 INSERT INTO game_developer (game_id, developer_id) VALUES (5, 1);
-INSERT INTO game_developer (game_id, developer_id) VALUES (5, 4);
-INSERT INTO game_developer (game_id, developer_id) VALUES (6, 6);
-INSERT INTO game_developer (game_id, developer_id) VALUES (6, 8);
-INSERT INTO game_developer (game_id, developer_id) VALUES (7, 7);
-INSERT INTO game_developer (game_id, developer_id) VALUES (7, 5);
-INSERT INTO game_developer (game_id, developer_id) VALUES (7, 6);
+INSERT INTO game_developer (game_id, developer_id) VALUES (5, 2);
+INSERT INTO game_developer (game_id, developer_id) VALUES (6, 9);
+INSERT INTO game_developer (game_id, developer_id) VALUES (6, 11);
+INSERT INTO game_developer (game_id, developer_id) VALUES (7, 8);
+INSERT INTO game_developer (game_id, developer_id) VALUES (7, 11);
+INSERT INTO game_developer (game_id, developer_id) VALUES (7, 2);

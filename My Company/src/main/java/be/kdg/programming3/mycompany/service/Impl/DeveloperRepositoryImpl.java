@@ -50,9 +50,5 @@ public class DeveloperRepositoryImpl implements DeveloperRepository {
     }
 
 
-//    @Override
-//    public void addDeveloper(Developer developer) {
-//        DataFactory.developers.add(developer);
-//    }
 
 }

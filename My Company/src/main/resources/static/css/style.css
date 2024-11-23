@@ -1,0 +1,23 @@
+.game-card {
+    margin-bottom: 30px;
+}
+
+.game-card img {
+    height: 500px;
+    object-fit: cover;
+    width: 100%;
+    border-radius: 5px;
+}
+
+
+
+.dev-card {
+    margin-bottom: 30px;
+}
+
+.dev-card img {
+    height: 500px;
+    object-fit: cover;
+    width: 100%;
+    border-radius: 5px;
+}

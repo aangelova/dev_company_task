@@ -16,9 +16,6 @@ import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import jakarta.validation.Valid;
 
-//import javax.servlet.http.HttpSession;
-import java.time.LocalDateTime;
-import java.util.LinkedList;
 import java.util.List;
 
 @Controller

@@ -30,8 +30,10 @@
             <strong th:text="#{gamedetails.price}"></strong>: $<span th:text="${game.price}"></span>
           </p>
           <h5 class="card-title mt-4" th:text="#{gamedetails.developers}"></h5>
-          <ul>
-            <li th:each="developer : ${game.developers}" th:text="${developer.name}"></li>
+          <ul class="list-group list-group-flush mt-3">
+            <li class="list-group-item" th:each="developer : ${game.developers}">
+              <a th:href="@{/developers/{id}(id=${developer.id})}" th:text="${developer.name}" class="text-decoration-none"></a>
+            </li>
           </ul>
         </div>
       </div>

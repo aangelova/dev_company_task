@@ -1,6 +1,5 @@
 package be.kdg.programming3.mycompany.service.Impl;
 
-import be.kdg.programming3.mycompany.domain.Developer;
 import be.kdg.programming3.mycompany.domain.Game;
 import be.kdg.programming3.mycompany.repository.DataFactory;
 import be.kdg.programming3.mycompany.repository.GameRepository;

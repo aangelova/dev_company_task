@@ -16,6 +16,9 @@ public class Game {
     private List<Developer> developers;
     private String imageName;
 
+    public void setDevelopers(List<Developer> developers) {
+        this.developers = developers;
+    }
 
     public Game() {
         this.developers = new ArrayList<>();

@@ -6,7 +6,6 @@ import be.kdg.programming3.mycompany.domain.GameGenre;
 import be.kdg.programming3.mycompany.presentation.session.SessionHistory;
 import be.kdg.programming3.mycompany.presentation.viewmodels.GameViewModel;
 import be.kdg.programming3.mycompany.repository.GameDeveloperRepository;
-import be.kdg.programming3.mycompany.repository.JDBC.GameJdbcRepository;
 import be.kdg.programming3.mycompany.service.GameService;
 import org.springframework.ui.Model;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -15,9 +14,6 @@ import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import jakarta.validation.Valid;
 
-//import javax.servlet.http.HttpSession;
-import java.time.LocalDateTime;
-import java.util.LinkedList;
 import java.util.List;
 
 @Controller
@@ -26,7 +22,6 @@ public class GameController {
     private final SessionHistory sessionHistory;
     private final GameDeveloperRepository gameDeveloperRepository;
 
-//    private final GameDeveloperRepository gameDeveloperRepository;
 
 
 
@@ -100,6 +95,7 @@ public class GameController {
     public String getGameDetails(@PathVariable int id, Model model) {
         Game game = gameService.getGameById(id);
         List<Developer> developers = gameDeveloperRepository.getDevelopersByGameId(id);
+        game.setDevelopers(developers);
         sessionHistory.addPage("Game Details Page");
         model.addAttribute("game", game);
         model.addAttribute("developers", developers);
