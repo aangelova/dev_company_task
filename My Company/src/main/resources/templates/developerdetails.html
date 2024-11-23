@@ -17,7 +17,7 @@
   <hr>
 
   <div class="text-center mt-5">
-    <h4 th:text="#{gamedetails.developers}"></h4>
+    <h4 th:text="#{developerdetails.games}"></h4>
     <ul class="list-group list-group-flush mt-3">
       <li class="list-group-item" th:each="game : ${games}">
         <a th:href="@{/games/{id}(id=${game.id})}" th:text="${game.name}" class="text-decoration-none"></a>
