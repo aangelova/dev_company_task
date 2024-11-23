@@ -9,7 +9,10 @@ INSERT INTO developer (name, founded_year, country, image_name) VALUES
  ('Alexander', 2010, 'Bulgaria', 'alexander.jpg'),
  ('Lucas', 2003, 'Denmark', 'lucas.jpg'),
  ('Matthew', 1997, 'Malta', 'matthew.jpg'),
- ('Hugo', 2001, 'Spain', 'hugo.jpg');
+ ('Hugo', 2001, 'Spain', 'hugo.jpg'),
+('Stella', 2002, 'Germany', 'stella.jpg');
+
+
 
 INSERT INTO game (name, release_date, price, genre, image_name) VALUES
 ('Cyberpunk 2077', '2020-12-10', 59.99, 'RPG', 'cyberpunk2077.jpg'),
@@ -22,6 +25,7 @@ INSERT INTO game (name, release_date, price, genre, image_name) VALUES
 
 
 INSERT INTO game_developer (game_id, developer_id) VALUES (1, 8);
+INSERT INTO game_developer (game_id, developer_id) VALUES (1, 12);
 INSERT INTO game_developer (game_id, developer_id) VALUES (2, 8);
 INSERT INTO game_developer (game_id, developer_id) VALUES (2, 7);
 INSERT INTO game_developer (game_id, developer_id) VALUES (3, 5);
