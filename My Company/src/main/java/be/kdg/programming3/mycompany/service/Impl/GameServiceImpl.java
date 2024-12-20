@@ -1,55 +1,80 @@
 package be.kdg.programming3.mycompany.service.Impl;
 
 import be.kdg.programming3.mycompany.domain.Game;
-import be.kdg.programming3.mycompany.repository.DataFactory;
+import be.kdg.programming3.mycompany.domain.GameGenre;
+import be.kdg.programming3.mycompany.repository.GameDeveloperRepository;
 import be.kdg.programming3.mycompany.repository.GameRepository;
-import be.kdg.programming3.mycompany.repository.JDBC.GameDeveloperJdbcRepository;
 import be.kdg.programming3.mycompany.service.GameService;
 import org.springframework.stereotype.Service;
 
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
+
 import java.util.List;
-import java.util.stream.Collectors;
 
 @Service
 public class GameServiceImpl implements GameService {
 
     private final GameRepository gameRepository;
-    private final GameDeveloperJdbcRepository gameDeveloperRepository;
+    private final GameDeveloperRepository gameDeveloperRepository;
 
-    public GameServiceImpl(GameRepository gameRepository, GameDeveloperJdbcRepository gameDeveloperRepository) {
+    @PersistenceContext
+    private EntityManager entityManager;
+
+    public GameServiceImpl(GameRepository gameRepository, GameDeveloperRepository gameDeveloperRepository) {
         this.gameRepository = gameRepository;
         this.gameDeveloperRepository = gameDeveloperRepository;
     }
 
     @Override
     public Game getGameById(int id) {
-        return DataFactory.games.stream()
-                .filter(game -> game.getId() == id)
-                .findFirst()
-                .orElse(null);
+        return gameRepository.getGameById(id);
     }
-
 
     @Override
     public List<Game> getAllGames() {
         return gameRepository.getAllGames();
     }
 
-
-
     @Override
     public void addGame(Game game) {
-        DataFactory.games.add(game);
+        gameRepository.addGame(game);
     }
 
     @Override
     public List<Game> filterGames(String genre, Integer releaseYear, Double price) {
-        return DataFactory.games.stream()
-                .filter(game -> (genre == null || genre.isEmpty() || game.getGenre().toString().equalsIgnoreCase(genre)))
-                .filter(game -> (releaseYear == null || game.getReleaseDate().getYear() == releaseYear))
-                .filter(game -> (price == null || game.getPrice() <= price))
-                .collect(Collectors.toList());
+        StringBuilder queryBuilder = new StringBuilder("SELECT g FROM Game g WHERE 1=1");
+
+        if (genre != null && !genre.isEmpty()) {
+            queryBuilder.append(" AND g.genre = :genre");
+        }
+        if (releaseYear != null) {
+            queryBuilder.append(" AND g.releaseDate BETWEEN :startDate AND :endDate");
+        }
+        if (price != null) {
+            queryBuilder.append(" AND g.price <= :price");
+        }
+
+        var query = entityManager.createQuery(queryBuilder.toString(), Game.class);
+
+        if (genre != null && !genre.isEmpty()) {
+            query.setParameter("genre", GameGenre.valueOf(genre.toUpperCase()));
+        }
+        if (releaseYear != null) {
+            query.setParameter("startDate", java.time.LocalDate.of(releaseYear, 1, 1));
+            query.setParameter("endDate", java.time.LocalDate.of(releaseYear, 12, 31));
+        }
+        if (price != null) {
+            query.setParameter("price", price);
+        }
+
+        return query.getResultList();
     }
+
+
+
+
+
 
     @Override
     public void addDeveloperToGame(int gameId, int developerId) {
@@ -65,6 +90,4 @@ public class GameServiceImpl implements GameService {
     public void deleteGame(int id) {
         gameRepository.deleteGame(id);
     }
-
-
 }

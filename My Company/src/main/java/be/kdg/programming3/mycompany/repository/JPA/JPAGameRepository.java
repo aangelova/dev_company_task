@@ -1,0 +1,68 @@
+package be.kdg.programming3.mycompany.repository.JPA;
+
+import be.kdg.programming3.mycompany.domain.Developer;
+import be.kdg.programming3.mycompany.domain.Game;
+import be.kdg.programming3.mycompany.repository.GameRepository;
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
+import org.springframework.context.annotation.Profile;
+import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.util.List;
+
+@Repository
+@Profile("prod")
+public class JPAGameRepository implements GameRepository {
+
+    @PersistenceContext
+    private EntityManager entityManager;
+
+
+
+
+    @Override
+    public List<Game> getAllGames() {
+        return entityManager.createQuery("SELECT g FROM Game g", Game.class).getResultList();
+    }
+
+
+
+
+
+    @Override
+    @Transactional
+    public void addGame(Game game) {
+        if (game.getId() == 0) {
+            entityManager.persist(game); // Persist new game
+        } else {
+            entityManager.merge(game); // Update existing game
+        }
+    }
+
+
+
+
+
+    @Override
+    @Transactional
+    public void deleteGame(int id) {
+        Game game = entityManager.find(Game.class, id);
+        if (game != null) {
+            // Remove the game from all associated developers
+            for (Developer developer : game.getDevelopers()) {
+                developer.getGames().remove(game);
+            }
+            game.getDevelopers().clear(); // Clear the relationship list to avoid constraint violations
+
+            // remove the game
+            entityManager.remove(game);
+        }
+    }
+
+
+    @Override
+    public Game getGameById(int id) {
+        return entityManager.find(Game.class, id);
+    }
+}

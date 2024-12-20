@@ -15,7 +15,7 @@ import java.sql.SQLException;
 import java.util.List;
 
 @Repository
-@Profile("h2")
+@Profile("dev")
 public class GameJdbcRepository implements GameRepository {
     private final JdbcTemplate jdbcTemplate;
 
@@ -31,10 +31,24 @@ public class GameJdbcRepository implements GameRepository {
     }
 
     @Override
+    public Game getGameById(int id) {
+        String sql = "SELECT * FROM game WHERE id = ?";
+        return jdbcTemplate.queryForObject(sql, new GameRowMapper(), id);
+    }
+
+
+//    @Override
+//    public void addGame(Game game) {
+//        String sql = "INSERT INTO game (name, release_date, price, genre, image_name) VALUES (?, ?, ?, ?, ?)";
+//        jdbcTemplate.update(sql, game.getName(), game.getReleaseDate(), game.getPrice(), game.getGenre().toString(), game.getImageName());
+//    }
+
+    @Override
     public void addGame(Game game) {
         String sql = "INSERT INTO game (name, release_date, price, genre, image_name) VALUES (?, ?, ?, ?, ?)";
         jdbcTemplate.update(sql, game.getName(), game.getReleaseDate(), game.getPrice(), game.getGenre().toString(), game.getImageName());
     }
+
 
     public void addGameToDeveloper(int gameId, int developerId) {
         String sql = "INSERT INTO game_developer (game_id, developer_id) VALUES (?, ?)";

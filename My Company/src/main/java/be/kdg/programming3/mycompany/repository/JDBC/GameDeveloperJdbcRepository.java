@@ -14,7 +14,7 @@ import java.sql.SQLException;
 import java.util.List;
 
 @Repository
-@Profile("h2")
+@Profile("dev")
 public class GameDeveloperJdbcRepository implements GameDeveloperRepository {
     private final JdbcTemplate jdbcTemplate;
 

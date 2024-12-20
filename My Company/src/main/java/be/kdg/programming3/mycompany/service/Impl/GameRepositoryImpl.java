@@ -28,6 +28,15 @@ public class GameRepositoryImpl implements GameRepository {
     }
 
     @Override
+    public Game getGameById(int id) {
+        return dataFactory.getGames()
+                .stream()
+                .filter(game -> game.getId() == id)
+                .findFirst()
+                .orElse(null);
+    }
+
+    @Override
     public void addGame(Game game) {
         dataFactory.getGames().add(game);
         System.out.println("Game added: " + game);

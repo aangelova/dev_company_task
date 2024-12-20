@@ -4,6 +4,7 @@ import be.kdg.programming3.mycompany.domain.Developer;
 import be.kdg.programming3.mycompany.domain.Game;
 import be.kdg.programming3.mycompany.domain.GameGenre;
 import be.kdg.programming3.mycompany.presentation.session.SessionHistory;
+import be.kdg.programming3.mycompany.presentation.viewmodels.DeveloperViewModel;
 import be.kdg.programming3.mycompany.presentation.viewmodels.GameViewModel;
 import be.kdg.programming3.mycompany.repository.GameDeveloperRepository;
 import be.kdg.programming3.mycompany.service.GameService;
@@ -14,6 +15,7 @@ import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import jakarta.validation.Valid;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Controller
@@ -47,6 +49,9 @@ public class GameController {
             sessionHistory.addPage("Add Game Form - Validation Errors");
             return "addgame";
         }
+
+
+
 
         Game game = new Game();
         game.setName(gameViewModel.getName());
@@ -108,8 +113,6 @@ public class GameController {
         gameService.deleteGame(id);
         return "redirect:/games";
     }
-
-
 
 
 }

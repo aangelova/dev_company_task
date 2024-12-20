@@ -14,7 +14,7 @@ import java.sql.SQLException;
 import java.util.List;
 
 @Repository
-@Profile("h2")
+@Profile("dev")
 public class DeveloperJdbcRepository implements DeveloperRepository {
     private final JdbcTemplate jdbcTemplate;
 
@@ -25,7 +25,7 @@ public class DeveloperJdbcRepository implements DeveloperRepository {
 
     @Override
     public List<Developer> getAllDevelopers() {
-        String sql = "SELECT * FROM developer";
+        String sql = "SELECT * FROM Developer";
         return jdbcTemplate.query(sql, new DeveloperRowMapper());
     }
 

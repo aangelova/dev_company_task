@@ -2,21 +2,22 @@ package be.kdg.programming3.mycompany.service.Impl;
 
 import be.kdg.programming3.mycompany.domain.Developer;
 import be.kdg.programming3.mycompany.repository.DeveloperRepository;
+import be.kdg.programming3.mycompany.repository.GameDeveloperRepository;
 import be.kdg.programming3.mycompany.repository.JDBC.GameDeveloperJdbcRepository;
 import be.kdg.programming3.mycompany.service.DeveloperService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
 @Service
 public class DeveloperServiceImpl implements DeveloperService {
-
     private final DeveloperRepository developerRepository;
-    private final GameDeveloperJdbcRepository gameDeveloperRepository;
+    private final GameDeveloperRepository gameDeveloperRepository;
 
     @Autowired
-    public DeveloperServiceImpl(DeveloperRepository developerRepository, GameDeveloperJdbcRepository gameDeveloperRepository) {
+    public DeveloperServiceImpl(DeveloperRepository developerRepository, GameDeveloperRepository gameDeveloperRepository) {
         this.developerRepository = developerRepository;
         this.gameDeveloperRepository = gameDeveloperRepository;
     }
@@ -25,7 +26,6 @@ public class DeveloperServiceImpl implements DeveloperService {
     public List<Developer> getAllDevelopers() {
         return developerRepository.getAllDevelopers();
     }
-
 
     @Override
     public void addDeveloper(Developer developer) {
@@ -48,8 +48,8 @@ public class DeveloperServiceImpl implements DeveloperService {
     }
 
     @Override
+    @Transactional // Add this annotation
     public void deleteDeveloper(int id) {
         developerRepository.deleteDeveloper(id);
     }
-
 }

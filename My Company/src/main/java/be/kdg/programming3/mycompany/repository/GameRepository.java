@@ -7,6 +7,7 @@ public interface GameRepository {
     List<Game> getAllGames();
     void addGame(Game game);
     void deleteGame(int id);
+    Game getGameById(int id);
 
 
 

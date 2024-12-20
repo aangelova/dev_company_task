@@ -1,31 +1,61 @@
 package be.kdg.programming3.mycompany.domain;
 
+import jakarta.persistence.*;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 
+@Entity
+@Table(name = "game")
 public class Game {
-
-    private static int idCounter = 1; // To auto-increment ID
-
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id")
     private int id;
+
+    @Column(name = "name", nullable = false, length = 100)
     private String name;
+
+    @Column(name = "release_date", nullable = false)
     private LocalDate releaseDate;
+
+    @Column(name = "price", nullable = false)
     private double price;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "genre", nullable = false, length = 50)
     private GameGenre genre;
-    private List<Developer> developers;
+
+    @Column(name = "image_name", length = 100)
     private String imageName;
 
-    public void setDevelopers(List<Developer> developers) {
-        this.developers = developers;
-    }
+    @ManyToMany(cascade = {
+            CascadeType.DETACH, CascadeType.MERGE, CascadeType.PERSIST, CascadeType.REFRESH
+    })
+    @JoinTable(
+            name = "game_developer",
+            joinColumns = @JoinColumn(name = "game_id"),
+            inverseJoinColumns = @JoinColumn(name = "developer_id")
+    )
+    private List<Developer> developers = new ArrayList<>();
+
 
     public Game() {
         this.developers = new ArrayList<>();
     }
 
+    @ManyToMany(mappedBy = "games", cascade = {CascadeType.PERSIST, CascadeType.MERGE})
+    private List<Platform> platforms = new ArrayList<>();
+
+    public List<Platform> getPlatforms() {
+        return platforms;
+    }
+
+    public void setPlatforms(List<Platform> platforms) {
+        this.platforms = platforms;
+    }
+
     public Game(String name, LocalDate releaseDate, double price, GameGenre genre, String imageName) {
-        this.id = idCounter++;
         this.name = name;
         this.releaseDate = releaseDate;
         this.price = price;
@@ -34,25 +64,12 @@ public class Game {
         this.developers = new ArrayList<>();
     }
 
-
-
     public int getId() {
         return id;
     }
 
     public void setId(int id) {
         this.id = id;
-    }
-
-    public String getImageName() {
-        return imageName;
-    }
-
-    public void setImageName(String imageName) {
-        this.imageName = imageName;
-    }
-    public void addDeveloper(Developer developer) {
-        developers.add(developer);
     }
 
     public String getName() {
@@ -67,16 +84,44 @@ public class Game {
         return releaseDate;
     }
 
+    public void setReleaseDate(LocalDate releaseDate) {
+        this.releaseDate = releaseDate;
+    }
+
     public double getPrice() {
         return price;
+    }
+
+    public void setPrice(double price) {
+        this.price = price;
     }
 
     public GameGenre getGenre() {
         return genre;
     }
 
+    public void setGenre(GameGenre genre) {
+        this.genre = genre;
+    }
+
+    public String getImageName() {
+        return imageName;
+    }
+
+    public void setImageName(String imageName) {
+        this.imageName = imageName;
+    }
+
     public List<Developer> getDevelopers() {
         return developers;
+    }
+
+    public void setDevelopers(List<Developer> developers) {
+        this.developers = developers;
+    }
+
+    public void addDeveloper(Developer developer) {
+        developers.add(developer);
     }
 
     @Override
@@ -84,18 +129,4 @@ public class Game {
         return String.format("Game{name='%s', releaseDate=%s, price=%.2f, genre=%s, developers=%s}",
                 name, releaseDate, price, genre, developers);
     }
-
-
-    public void setReleaseDate(LocalDate releaseDate) {
-        this.releaseDate = releaseDate;
-    }
-
-    public void setPrice(double price) {
-        this.price = price;
-    }
-
-    public void setGenre(GameGenre genre) {
-        this.genre = genre;
-    }
-
 }
