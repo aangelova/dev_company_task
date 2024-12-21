@@ -49,5 +49,10 @@ public class GameRepositoryImpl implements GameRepository {
     }
 
 
+    @Override
+    public boolean existsByName(String name) {
+        return dataFactory.getGames().stream()
+                .anyMatch(game -> game.getName().equalsIgnoreCase(name));
+    }
 
 }

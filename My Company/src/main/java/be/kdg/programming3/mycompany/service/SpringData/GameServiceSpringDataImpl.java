@@ -3,9 +3,12 @@ package be.kdg.programming3.mycompany.service.SpringData;
 import be.kdg.programming3.mycompany.domain.Developer;
 import be.kdg.programming3.mycompany.domain.Game;
 import be.kdg.programming3.mycompany.domain.GameGenre;
+import be.kdg.programming3.mycompany.exception.DuplicateGameNameException;
 import be.kdg.programming3.mycompany.repository.SpringData.DeveloperRepository;
 import be.kdg.programming3.mycompany.repository.SpringData.GameRepository;
 import be.kdg.programming3.mycompany.service.GameService;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -16,6 +19,7 @@ import java.util.List;
 @Service
 @Profile("springdata")
 public class GameServiceSpringDataImpl implements GameService {
+    private static final Logger logger = LoggerFactory.getLogger(GameServiceSpringDataImpl.class);
     private final GameRepository gameRepository;
     private final DeveloperRepository developerRepository;
 
@@ -38,6 +42,10 @@ public class GameServiceSpringDataImpl implements GameService {
 
     @Override
     public void addGame(Game game) {
+        if (gameRepository.existsByName(game.getName())) {
+            logger.warn("Duplicate game name detected: " + game.getName());
+            throw new DuplicateGameNameException(game.getName());
+        }
         gameRepository.save(game);
     }
 
@@ -49,7 +57,6 @@ public class GameServiceSpringDataImpl implements GameService {
         }
         return gameRepository.filterGames(gameGenre, releaseYear, price);
     }
-
 
     @Override
     @Transactional
@@ -82,7 +89,6 @@ public class GameServiceSpringDataImpl implements GameService {
         gameRepository.deleteById(id);
     }
 
-    // Additional methods for searching/filtering games
     public List<Game> findGamesByName(String name) {
         return gameRepository.findByNameContainingIgnoreCase(name);
     }

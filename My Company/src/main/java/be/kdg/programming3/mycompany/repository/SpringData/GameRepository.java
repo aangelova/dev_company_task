@@ -27,4 +27,5 @@ public interface GameRepository extends JpaRepository<Game, Integer> {
     List<Game> filterGames(GameGenre genre, Integer releaseYear, Double price);
 
 
+    boolean existsByName(String name);
 }

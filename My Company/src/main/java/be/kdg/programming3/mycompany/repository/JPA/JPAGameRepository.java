@@ -5,6 +5,7 @@ import be.kdg.programming3.mycompany.domain.Game;
 import be.kdg.programming3.mycompany.repository.GameRepository;
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
+import jakarta.persistence.TypedQuery;
 import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Repository;
 import org.springframework.transaction.annotation.Transactional;
@@ -64,5 +65,15 @@ public class JPAGameRepository implements GameRepository {
     @Override
     public Game getGameById(int id) {
         return entityManager.find(Game.class, id);
+    }
+
+
+    @Override
+    public boolean existsByName(String name) {
+        TypedQuery<Long> query = entityManager.createQuery(
+                "SELECT COUNT(g) FROM Game g WHERE g.name = :name", Long.class
+        );
+        query.setParameter("name", name);
+        return query.getSingleResult() > 0;
     }
 }

@@ -10,6 +10,5 @@ public interface GameRepository {
     Game getGameById(int id);
 
 
-
-
+    boolean existsByName(String name);
 }

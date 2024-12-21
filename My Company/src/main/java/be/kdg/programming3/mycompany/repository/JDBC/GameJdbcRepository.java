@@ -82,4 +82,11 @@ public class GameJdbcRepository implements GameRepository {
         jdbcTemplate.update(deleteRelationsSql, id);
     }
 
+    @Override
+    public boolean existsByName(String name) {
+        String sql = "SELECT COUNT(*) FROM game WHERE name = ?";
+        Integer count = jdbcTemplate.queryForObject(sql, Integer.class, name);
+        return count != null && count > 0;
+    }
+
 }

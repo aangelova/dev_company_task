@@ -2,9 +2,12 @@ package be.kdg.programming3.mycompany.service.Impl;
 
 import be.kdg.programming3.mycompany.domain.Game;
 import be.kdg.programming3.mycompany.domain.GameGenre;
+import be.kdg.programming3.mycompany.exception.DuplicateGameNameException;
 import be.kdg.programming3.mycompany.repository.GameDeveloperRepository;
 import be.kdg.programming3.mycompany.repository.GameRepository;
 import be.kdg.programming3.mycompany.service.GameService;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Service;
 
@@ -14,8 +17,9 @@ import jakarta.persistence.PersistenceContext;
 import java.util.List;
 
 @Service
-@Profile({"dev","prod"})
+@Profile({"dev", "prod"})
 public class GameServiceImpl implements GameService {
+    private static final Logger logger = LoggerFactory.getLogger(GameServiceImpl.class);
 
     private final GameRepository gameRepository;
     private final GameDeveloperRepository gameDeveloperRepository;
@@ -40,6 +44,10 @@ public class GameServiceImpl implements GameService {
 
     @Override
     public void addGame(Game game) {
+        if (gameRepository.existsByName(game.getName())) {
+            logger.warn("Duplicate game name detected: " + game.getName());
+            throw new DuplicateGameNameException(game.getName());
+        }
         gameRepository.addGame(game);
     }
 
@@ -72,11 +80,6 @@ public class GameServiceImpl implements GameService {
 
         return query.getResultList();
     }
-
-
-
-
-
 
     @Override
     public void addDeveloperToGame(int gameId, int developerId) {
