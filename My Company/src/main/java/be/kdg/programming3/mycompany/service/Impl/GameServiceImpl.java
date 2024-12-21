@@ -5,6 +5,7 @@ import be.kdg.programming3.mycompany.domain.GameGenre;
 import be.kdg.programming3.mycompany.repository.GameDeveloperRepository;
 import be.kdg.programming3.mycompany.repository.GameRepository;
 import be.kdg.programming3.mycompany.service.GameService;
+import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Service;
 
 import jakarta.persistence.EntityManager;
@@ -13,6 +14,7 @@ import jakarta.persistence.PersistenceContext;
 import java.util.List;
 
 @Service
+@Profile({"dev","prod"})
 public class GameServiceImpl implements GameService {
 
     private final GameRepository gameRepository;

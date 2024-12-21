@@ -1,0 +1,93 @@
+package be.kdg.programming3.mycompany.service.SpringData;
+
+import be.kdg.programming3.mycompany.domain.Developer;
+import be.kdg.programming3.mycompany.domain.Game;
+import be.kdg.programming3.mycompany.domain.GameGenre;
+import be.kdg.programming3.mycompany.repository.SpringData.DeveloperRepository;
+import be.kdg.programming3.mycompany.repository.SpringData.GameRepository;
+import be.kdg.programming3.mycompany.service.GameService;
+import org.springframework.context.annotation.Profile;
+import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
+
+import java.time.LocalDate;
+import java.util.List;
+
+@Service
+@Profile("springdata")
+public class GameServiceSpringDataImpl implements GameService {
+    private final GameRepository gameRepository;
+    private final DeveloperRepository developerRepository;
+
+    public GameServiceSpringDataImpl(GameRepository gameRepository, DeveloperRepository developerRepository) {
+        this.gameRepository = gameRepository;
+        this.developerRepository = developerRepository;
+    }
+
+    @Override
+    public Game getGameById(int id) {
+        return gameRepository.findById(id).orElseThrow(
+                () -> new IllegalArgumentException("Game not found with id: " + id)
+        );
+    }
+
+    @Override
+    public List<Game> getAllGames() {
+        return gameRepository.findAll();
+    }
+
+    @Override
+    public void addGame(Game game) {
+        gameRepository.save(game);
+    }
+
+    @Override
+    public List<Game> filterGames(String genre, Integer releaseYear, Double price) {
+        GameGenre gameGenre = null;
+        if (genre != null && !genre.isEmpty()) {
+            gameGenre = GameGenre.valueOf(genre.toUpperCase());
+        }
+        return gameRepository.filterGames(gameGenre, releaseYear, price);
+    }
+
+
+    @Override
+    @Transactional
+    public void addDeveloperToGame(int gameId, int developerId) {
+        Game game = gameRepository.findById(gameId).orElseThrow(
+                () -> new IllegalArgumentException("Game not found with id: " + gameId)
+        );
+        Developer developer = developerRepository.findById(developerId).orElseThrow(
+                () -> new IllegalArgumentException("Developer not found with id: " + developerId)
+        );
+        game.getDevelopers().add(developer);
+        gameRepository.save(game);
+    }
+
+    @Override
+    @Transactional
+    public void removeDeveloperFromGame(int gameId, int developerId) {
+        Game game = gameRepository.findById(gameId).orElseThrow(
+                () -> new IllegalArgumentException("Game not found with id: " + gameId)
+        );
+        Developer developer = developerRepository.findById(developerId).orElseThrow(
+                () -> new IllegalArgumentException("Developer not found with id: " + developerId)
+        );
+        game.getDevelopers().remove(developer);
+        gameRepository.save(game);
+    }
+
+    @Override
+    public void deleteGame(int id) {
+        gameRepository.deleteById(id);
+    }
+
+    // Additional methods for searching/filtering games
+    public List<Game> findGamesByName(String name) {
+        return gameRepository.findByNameContainingIgnoreCase(name);
+    }
+
+    public List<Game> findGamesByDeveloperName(String developerName) {
+        return gameRepository.findGamesByDeveloperName(developerName);
+    }
+}

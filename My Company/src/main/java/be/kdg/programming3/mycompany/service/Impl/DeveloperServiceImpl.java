@@ -6,12 +6,15 @@ import be.kdg.programming3.mycompany.repository.GameDeveloperRepository;
 import be.kdg.programming3.mycompany.repository.JDBC.GameDeveloperJdbcRepository;
 import be.kdg.programming3.mycompany.service.DeveloperService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
 @Service
+@Profile({"dev","prod"})
+
 public class DeveloperServiceImpl implements DeveloperService {
     private final DeveloperRepository developerRepository;
     private final GameDeveloperRepository gameDeveloperRepository;
