@@ -55,4 +55,12 @@ public class GameRepositoryImpl implements GameRepository {
                 .anyMatch(game -> game.getName().equalsIgnoreCase(name));
     }
 
+    @Override
+    public List<Game> findByNameContainingIgnoreCase(String name) {
+        return dataFactory.getGames().stream()
+                .filter(game -> game.getName() != null &&
+                        game.getName().toLowerCase().contains(name.toLowerCase()))
+                .toList();
+    }
+
 }

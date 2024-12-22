@@ -12,8 +12,7 @@ public interface DeveloperService {
     void removeGameFromDeveloper(int developerId, int gameId);
     Developer getDeveloperById(int id);
     void deleteDeveloper(int id);
-
-
+    List<Developer> searchDevelopersByCountry(String country);
 
 
 }

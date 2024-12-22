@@ -114,5 +114,13 @@ public class GameController {
         return "redirect:/games";
     }
 
+    @GetMapping("/games/search")
+    public String searchGames(@RequestParam("name") String name, Model model) {
+        List<Game> games = gameService.findGamesByName(name);
+        model.addAttribute("games", games);
+        return "games";
+    }
+
+
 
 }

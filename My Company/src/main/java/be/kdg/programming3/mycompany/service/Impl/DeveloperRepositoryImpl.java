@@ -51,4 +51,12 @@ public class DeveloperRepositoryImpl implements DeveloperRepository {
 
 
 
+    @Override
+    public List<Developer> findByCountryContainingIgnoreCase(String country) {
+        return dataFactory.getDevelopers().stream()
+                .filter(developer -> developer.getCountry() != null &&
+                        developer.getCountry().toLowerCase().contains(country.toLowerCase()))
+                .toList();
+    }
+
 }

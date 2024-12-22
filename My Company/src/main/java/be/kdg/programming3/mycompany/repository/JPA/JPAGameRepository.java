@@ -76,4 +76,14 @@ public class JPAGameRepository implements GameRepository {
         query.setParameter("name", name);
         return query.getSingleResult() > 0;
     }
+
+    @Override
+    public List<Game> findByNameContainingIgnoreCase(String name) {
+        return entityManager.createQuery(
+                        "SELECT g FROM Game g WHERE LOWER(g.name) LIKE LOWER(CONCAT('%', :name, '%'))",
+                        Game.class
+                ).setParameter("name", name)
+                .getResultList();
+    }
+
 }

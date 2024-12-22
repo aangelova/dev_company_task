@@ -56,4 +56,14 @@ public class JPADeveloperRepository implements DeveloperRepository {
         }
     }
 
+    @Override
+    public List<Developer> findByCountryContainingIgnoreCase(String country) {
+        return entityManager.createQuery(
+                        "SELECT d FROM Developer d WHERE LOWER(d.country) LIKE LOWER(CONCAT('%', :country, '%'))",
+                        Developer.class
+                ).setParameter("country", country)
+                .getResultList();
+    }
+
+
 }

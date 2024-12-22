@@ -11,4 +11,6 @@ public interface GameRepository {
 
 
     boolean existsByName(String name);
+
+    List<Game> findByNameContainingIgnoreCase(String name);
 }

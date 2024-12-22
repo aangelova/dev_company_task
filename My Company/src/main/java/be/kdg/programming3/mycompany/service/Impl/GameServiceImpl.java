@@ -95,4 +95,10 @@ public class GameServiceImpl implements GameService {
     public void deleteGame(int id) {
         gameRepository.deleteGame(id);
     }
+
+    @Override
+    public List<Game> findGamesByName(String name) {
+        return gameRepository.findByNameContainingIgnoreCase(name);
+    }
+
 }

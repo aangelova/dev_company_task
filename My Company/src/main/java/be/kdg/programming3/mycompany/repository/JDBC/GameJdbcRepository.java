@@ -89,4 +89,10 @@ public class GameJdbcRepository implements GameRepository {
         return count != null && count > 0;
     }
 
+    @Override
+    public List<Game> findByNameContainingIgnoreCase(String name) {
+        String sql = "SELECT * FROM game WHERE LOWER(name) LIKE LOWER(CONCAT('%', ?, '%'))";
+        return jdbcTemplate.query(sql, new GameRowMapper(), name);
+    }
+
 }

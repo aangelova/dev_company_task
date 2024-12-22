@@ -12,5 +12,5 @@ public interface DeveloperRepository {
     void deleteDeveloper(int id);
 
 
-
+    List<Developer> findByCountryContainingIgnoreCase(String country);
 }

@@ -55,4 +55,12 @@ public class DeveloperServiceImpl implements DeveloperService {
     public void deleteDeveloper(int id) {
         developerRepository.deleteDeveloper(id);
     }
+
+
+    @Override
+    public List<Developer> searchDevelopersByCountry(String country) {
+        return developerRepository.findByCountryContainingIgnoreCase(country);
+    }
+
+
 }

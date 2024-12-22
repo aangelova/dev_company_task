@@ -70,5 +70,11 @@ public class DeveloperJdbcRepository implements DeveloperRepository {
         return jdbcTemplate.queryForObject(sql, new DeveloperRowMapper(), id);
     }
 
+    @Override
+    public List<Developer> findByCountryContainingIgnoreCase(String country) {
+        String sql = "SELECT * FROM developer WHERE LOWER(country) LIKE LOWER(CONCAT('%', ?, '%'))";
+        return jdbcTemplate.query(sql, new DeveloperRowMapper(), country);
+    }
+
 
 }

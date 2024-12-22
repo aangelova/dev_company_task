@@ -13,6 +13,7 @@ public interface GameService {
     void removeDeveloperFromGame(int gameId, int developerId);
     void deleteGame(int id);
 
+    List<Game> findGamesByName(String name);
 }
 
 
