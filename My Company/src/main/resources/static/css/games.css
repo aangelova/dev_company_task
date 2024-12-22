@@ -1,12 +1,15 @@
 body {
     font-family: 'Poppins', sans-serif !important;
-    background-color: #7D5BA6;     margin-bottom: 100px;
+    background-color: #7D5BA6;
+    margin-bottom: 100px;
     padding: 0;
     color: white;
 }
 
 header {
-    background-color: rgba(255, 255, 255, 0.2);     backdrop-filter: blur(10px);     border-radius: 20px;
+    background-color: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
     padding: 10px 20px;
     margin: 20px auto;
     width: 90%;
@@ -31,7 +34,10 @@ h1 {
 }
 
 .game-card {
-    background-color: rgba(255, 255, 255, 0.15);     backdrop-filter: blur(10px);     border: 2px solid rgba(255, 255, 255, 0.3);     border-radius: 15px;
+    background-color: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 15px;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
     overflow: hidden;
     padding: 15px;
@@ -65,9 +71,12 @@ h1 {
 
 .btn-primary,
 button[type="submit"] {
-    background-color: rgba(255, 255, 255, 0.2);     backdrop-filter: blur(8px);     color: white;
+    background-color: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(8px);
+    color: white;
     font-weight: bold;
-    border: 1px solid rgba(255, 255, 255, 0.4);     border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    border-radius: 10px;
     padding: 10px 20px;
     font-size: 1rem;
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
@@ -83,7 +92,8 @@ button[type="submit"]:hover {
 
 .btn-danger,
 .btn-clear {
-    background-color: rgba(255, 0, 0, 0.2);     backdrop-filter: blur(8px);
+    background-color: rgba(255, 0, 0, 0.2);
+    backdrop-filter: blur(8px);
     color: white;
     font-weight: bold;
     border: 1px solid rgba(255, 0, 0, 0.4);
@@ -115,7 +125,8 @@ form.form-inline {
     border-radius: 10px;
     border: none;
     padding: 10px;
-    font-size: 0.9rem;     max-width: 200px; }
+    font-size: 0.9rem;
+    max-width: 200px; }
 
 .form-control:focus,
 .form-select:focus {

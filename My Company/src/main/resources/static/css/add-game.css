@@ -1,11 +1,14 @@
 body {
     font-family: 'Poppins', sans-serif !important;
-    background-color: #7D5BA6;     color: white;
+    background-color: #7D5BA6;
+    color: white;
     margin-bottom: 100px;
 }
 
 header {
-    background-color: rgba(255, 255, 255, 0.2);     backdrop-filter: blur(10px);     border-radius: 20px;
+    background-color: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
     padding: 10px 20px;
     margin: 20px auto;
     width: 90%;
@@ -34,7 +37,9 @@ form {
     backdrop-filter: blur(10px);
     border-radius: 15px;
     padding: 25px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);     color: white; }
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    color: white;
+}
 
 .form-label {
     font-size: 1.2rem;
@@ -44,9 +49,11 @@ form {
 
 .form-control {
     border-radius: 10px;
-    border: 1px solid rgba(255, 255, 255, 0.4);     padding: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    padding: 10px;
     font-size: 1rem;
-    background-color: rgba(255, 255, 255, 0.2);     color: white;
+    background-color: rgba(255, 255, 255, 0.2);
+    color: white;
     transition: box-shadow 0.3s ease-in-out;
 }
 
@@ -56,7 +63,8 @@ form {
 
 .text-danger {
     font-size: 0.9rem;
-    color: #FF6B6B;     margin-top: 5px;
+    color: #FF6B6B;
+    margin-top: 5px;
 }
 
 select.form-control {
@@ -69,7 +77,8 @@ select.form-control {
 }
 
 button[type="submit"] {
-    background-color: rgba(255, 255, 255, 0.2);     backdrop-filter: blur(8px);
+    background-color: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(8px);
     color: white;
     font-weight: bold;
     border: 1px solid rgba(255, 255, 255, 0.4);
@@ -79,7 +88,10 @@ button[type="submit"] {
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
     transition: background-color 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
     margin-top: 20px;
-    width: 100%; }
+    width: 100%;
+}
 
 button[type="submit"]:hover {
-    background-color: rgba(255, 255, 255, 0.3);     box-shadow: 0 6px 12px rgba(255, 255, 255, 0.5); }
+    background-color: rgba(255, 255, 255, 0.3);
+    box-shadow: 0 6px 12px rgba(255, 255, 255, 0.5);
+}

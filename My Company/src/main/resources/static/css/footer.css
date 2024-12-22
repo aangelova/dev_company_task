@@ -1,8 +1,19 @@
 footer {
-    background-color: rgba(255, 255, 255, 0.2);     backdrop-filter: blur(10px);     border-radius: 20px 20px 0 0;     border: 1px solid rgba(255, 255, 255, 0.3);     text-align: center;
-    padding: 5px 10px;     position: fixed;     bottom: 0;     left: 0;     width: 100%;     color: white;
+    background-color: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    border-radius: 20px 20px 0 0;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    text-align: center;
+    padding: 5px 10px;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    color: white;
     font-family: 'Poppins', sans-serif;
-    font-size: 0.8rem;     box-shadow: 0px -3px 10px rgba(0, 0, 0, 0.3);     z-index: 10; }
+    font-size: 0.8rem;
+    box-shadow: 0px -3px 10px rgba(0, 0, 0, 0.3);
+    z-index: 10; }
 
 footer a {
     color: #d082ff;
@@ -12,7 +23,8 @@ footer a {
 }
 
 footer a:hover {
-    color: #ffdd57;     transform: scale(1.1); }
+    color: #ffdd57;
+    transform: scale(1.1); }
 
 footer.bg-light {
     background-color: rgba(255, 255, 255, 0.2) !important;

@@ -1,11 +1,14 @@
 body {
     font-family: 'Poppins', sans-serif !important;
-    background-color: #7D5BA6;     color: white;
+    background-color: #7D5BA6;
+    color: white;
     margin-bottom: 100px;
 }
 
 header {
-    background-color: rgba(255, 255, 255, 0.2);     backdrop-filter: blur(10px);     border-radius: 20px;
+    background-color: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
     padding: 10px 20px;
     margin: 20px auto;
     width: 90%;
@@ -29,8 +32,12 @@ header {
 }
 
 .game-card {
-    background-color: rgba(255, 255, 255, 0.15) !important;     backdrop-filter: blur(12px) !important;     border: 2px solid rgba(255, 255, 255, 0.25) !important;     border-radius: 15px !important;
-    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4) !important;     padding: 25px;
+    background-color: rgba(255, 255, 255, 0.15) !important;
+    backdrop-filter: blur(12px) !important;
+    border: 2px solid rgba(255, 255, 255, 0.25) !important;
+    border-radius: 15px !important;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.4) !important;
+    padding: 25px;
     overflow: hidden;
     transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
 }
@@ -39,11 +46,20 @@ header {
     border-radius: 15px;
     object-fit: cover;
     height: 350px;     width: 100%;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);     margin-bottom: 20px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
+    margin-bottom: 20px;
 }
 
 .card {
-    background-color: rgba(255, 255, 255, 0.15) !important;     border: none !important;     backdrop-filter: blur(10px);     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3) !important;     border-radius: 15px !important;     padding: 20px !important;     color: white !important;     overflow: hidden; }
+    background-color: rgba(255, 255, 255, 0.15) !important;
+    border: none !important;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3) !important;
+    border-radius: 15px !important;
+    padding: 20px !important;
+    color: white !important;
+    overflow: hidden;
+}
 
 
 .game-card:hover {
@@ -51,7 +67,9 @@ header {
     box-shadow: 0 8px 16px rgba(0, 0, 0, 0.6); }
 
 .glass-item {
-    background-color: rgba(255, 255, 255, 0.15);     border: 1px solid rgba(255, 255, 255, 0.3);     border-radius: 10px;
+    background-color: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 10px;
     padding: 10px;
     margin-bottom: 10px;
     color: white;
@@ -70,29 +88,46 @@ header {
 }
 
 .list-group-item {
-    background: none !important;     border: none !important;     padding: 0 !important;     color: white !important;     font-size: 1.1rem;     text-shadow: 0px 0px 5px rgba(0, 0, 0, 0.5); }
+    background: none !important;
+    border: none !important;
+    padding: 0 !important;
+    color: white !important;
+    font-size: 1.1rem;
+    text-shadow: 0px 0px 5px rgba(0, 0, 0, 0.5);
+}
 
 .list-group-item a {
-    color: white !important;     font-weight: bold;
-    text-decoration: none;     transition: text-shadow 0.3s ease-in-out;
+    color: white !important;
+    font-weight: bold;
+    text-decoration: none;
+    transition: text-shadow 0.3s ease-in-out;
 }
 
 .list-group-item a:hover {
-    text-shadow: 0px 0px 10px rgba(255, 255, 255, 0.8);     text-decoration: underline; }
+    text-shadow: 0px 0px 10px rgba(255, 255, 255, 0.8);
+    text-decoration: underline;
+}
 
 
 .card-body h5.card-title {
-    text-align: center;     font-size: 1.5rem;
+    text-align: center;
+    font-size: 1.5rem;
     margin-bottom: 10px;
 }
 
 .card-body ul.list-group {
     display: flex;
     flex-direction: column;
-    align-items: center;     padding: 0;     list-style: none; }
+    align-items: center;
+    padding: 0;
+    list-style: none; }
 
 .card-body ul.list-group li.list-group-item {
-    text-align: center;     background: none !important;     padding: 5px;     font-size: 1rem;     width: fit-content; }
+    text-align: center;
+    background: none !important;
+    padding: 5px;
+    font-size: 1rem;
+    width: fit-content; }
 
 
 

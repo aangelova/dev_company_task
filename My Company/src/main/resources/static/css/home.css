@@ -4,11 +4,26 @@ html {
 
 
 header {
-    background-color: rgba(255, 255, 255, 0.2);     backdrop-filter: blur(10px);     border-radius: 20px;     padding: 20px 30px;     margin: 20px auto;     width: 90%;     max-width: 1200px;     text-align: center;     font-size: 3rem;     font-weight: bold !important;
-    font-family: 'Poppins', sans-serif !important;     color: #d082ff;         box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);     position: sticky;     top: 0;     z-index: 10; }
+    background-color: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 20px 30px;
+    margin: 20px auto;
+    width: 90%;     max-width: 1200px;
+    text-align: center;
+    font-size: 3rem;
+    font-weight: bold !important;
+    font-family: 'Poppins', sans-serif !important;
+    color: #d082ff;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    position: sticky;
+    top: 0;
+    z-index: 10; }
 
 header.shrink {
-    padding: 10px 20px;     font-size: 2.2rem;     transition: all 0.3s ease-in-out; }
+    padding: 10px 20px;
+    font-size: 2.2rem;
+    transition: all 0.3s ease-in-out; }
 
 
 
@@ -16,7 +31,11 @@ header.shrink {
 
 body {
     font-family: 'Poppins', sans-serif !important;
-    background-image: url('/images/design/background1.jpg');     background-size: cover;     background-position: center;     background-repeat: no-repeat;     margin: 0;
+    background-image: url('/images/design/background1.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    margin: 0;
     padding: 0;
     color: white; }
 
@@ -74,7 +93,12 @@ body {
 }
 .arrow {
     display: inline-block;
-    width: 20px;     height: 20px;     border-left: 4px solid #d082ff;     border-bottom: 4px solid #d082ff;     transform: rotate(45deg);     transition: transform 0.3s ease-in-out;
+    width: 20px;
+    height: 20px;
+    border-left: 4px solid #d082ff;
+    border-bottom: 4px solid #d082ff;
+    transform: rotate(45deg);
+    transition: transform 0.3s ease-in-out;
 }
 
 .arrow.down {

@@ -1,7 +1,14 @@
 .navbar {
-    background-color: rgba(255, 255, 255, 0.2);     backdrop-filter: blur(10px);     border-radius: 20px;     padding: 10px 20px;
-    border: 1px solid rgba(255, 255, 255, 0.3);     display: flex;
-    justify-content: center;     align-items: center;     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);     margin-top: 20px;
+    background-color: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 10px 20px;
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    margin-top: 20px;
 }
 
 .navbar-collapse {
@@ -28,13 +35,17 @@
     color: #d082ff;     transform: scale(1.1); }
 
 nav.bg-light {
-    background-color: rgba(255, 255, 255, 0.2) !important;     backdrop-filter: blur(10px);
+    background-color: rgba(255, 255, 255, 0.2) !important;
+    backdrop-filter: blur(10px);
     border-radius: 20px;
     border: 1px solid rgba(255, 255, 255, 0.3);
 }
 
 .navbar a {
-    color: #ffffff !important;      text-decoration: none !important;     font-weight: 600;     transition: color 0.3s; }
+    color: #ffffff !important;
+    text-decoration: none !important;
+    font-weight: 600;
+    transition: color 0.3s; }
 
 .navbar a:hover {
     color: #d082ff !important; }

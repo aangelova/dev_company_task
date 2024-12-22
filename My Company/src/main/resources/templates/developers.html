@@ -17,12 +17,17 @@
 <!--<div th:replace="/navbar :: navbar"></div>-->
 
 <form th:action="@{/developers/search}" method="get" class="form-inline">
+
   <div class="row">
     <div class="col-md-9 mb-3">
       <input type="text" name="country" class="form-control" placeholder="Search by country" required>
     </div>
-    <div class="col-md-3 mb-3">
+    <div class="col-md-3 mb-3 d-flex gap-2">
       <button type="submit" class="btn btn-primary">Search</button>
+      <a th:href="@{/developers}" class="btn btn-danger">Clear</a>
+    </div>
+
+    <div class="col-md-2 mb-3">
     </div>
   </div>
 </form>
