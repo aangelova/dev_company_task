@@ -3,39 +3,48 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Export Data</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      text-align: center;
-      margin: 0;
-      padding: 20px;
-      background-color: #f4f4f4;
-    }
-    h1 {
-      color: #333;
-    }
-    .button {
-      display: inline-block;
-      margin: 10px;
-      padding: 15px 30px;
-      font-size: 16px;
-      color: #fff;
-      background-color: #007bff;
-      border: none;
-      border-radius: 5px;
-      text-decoration: none;
-      cursor: pointer;
-    }
-    .button:hover {
-      background-color: #0056b3;
-    }
-  </style>
+  <title th:text="#{game.name}">My Company</title>
+  <link rel="stylesheet" href="/css/navbar.css">
+  <link rel="stylesheet" href="/css/footer.css">
+  <link rel="stylesheet" href="/css/home.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
 </head>
-<body>
-<h1>Export Data</h1>
-<p>Click the buttons below to export data as JSON:</p>
-<a href="/api/export/developers" class="button">Export Developers</a>
-<a href="/api/export/games" class="button">Export Games</a>
+<body class="home-page">
+
+<header>
+  <h1>My Company</h1>
+  <div th:replace="~{navbar :: navbar}"></div>
+
+</header>
+<!--<div th:replace="~{navbar :: navbar}"></div>-->
+
+<!-- Welcome Section -->
+<div class="welcome-section">
+  <h1 class="welcome-title">Welcome!</h1>
+  <div class="arrow-container">
+    <a href="#export-section" class="arrow-link">
+      <span id="scroll-arrow" class="arrow down"></span>
+    </a>
+  </div>
+</div>
+
+<!-- Export Data Section -->
+<div id="export-section" class="export-section">
+  <h2 class="export-title">Export Data</h2>
+  <p>Click the buttons below to export data as JSON:</p>
+  <a href="/api/export/developers" class="button">Export Developers</a>
+  <a href="/api/export/games" class="button">Export Games</a>
+  <div class="arrow-container">
+    <a href="#top" class="arrow-link">
+      <span id="scroll-arrow-bottom" class="arrow up"></span>
+    </a>
+  </div>
+</div>
+
+<div th:replace="/footer :: footer"></div>
+
+<script src="/js/home.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
