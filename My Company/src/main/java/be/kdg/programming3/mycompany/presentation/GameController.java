@@ -3,6 +3,7 @@ package be.kdg.programming3.mycompany.presentation;
 import be.kdg.programming3.mycompany.domain.Developer;
 import be.kdg.programming3.mycompany.domain.Game;
 import be.kdg.programming3.mycompany.domain.GameGenre;
+import be.kdg.programming3.mycompany.domain.Platform;
 import be.kdg.programming3.mycompany.presentation.session.SessionHistory;
 import be.kdg.programming3.mycompany.presentation.viewmodels.DeveloperViewModel;
 import be.kdg.programming3.mycompany.presentation.viewmodels.GameViewModel;
@@ -101,9 +102,11 @@ public class GameController {
         Game game = gameService.getGameById(id);
         List<Developer> developers = gameDeveloperRepository.getDevelopersByGameId(id);
         game.setDevelopers(developers);
+        List<Platform> platforms = game.getPlatforms();
         sessionHistory.addPage("Game Details Page");
         model.addAttribute("game", game);
         model.addAttribute("developers", developers);
+        model.addAttribute("platforms", platforms);
         return "gamedetails";
     }
 

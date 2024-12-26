@@ -38,6 +38,12 @@
               <a th:href="@{/developers/{id}(id=${developer.id})}" th:text="${developer.name}" class="text-decoration-none"></a>
             </li>
           </ul>
+
+          <h5 class="card-title mt-4" th:text="#{gamedetails.platforms}">Platforms</h5>
+          <ul class="list-group list-group-flush mt-3">
+            <li class="list-group-item" th:each="platform : ${platforms}" th:text="${platform.name}"></li>
+          </ul>
+
         </div>
       </div>
     </div>
