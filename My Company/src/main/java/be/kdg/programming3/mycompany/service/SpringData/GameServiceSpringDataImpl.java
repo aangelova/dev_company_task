@@ -85,9 +85,24 @@ public class GameServiceSpringDataImpl implements GameService {
     }
 
     @Override
+    @Transactional
     public void deleteGame(int id) {
+        Game game = gameRepository.findById(id).orElseThrow(
+                () -> new IllegalArgumentException("Game not found with id: " + id)
+        );
+
+        // Clear associations with platforms
+        game.getPlatforms().forEach(platform -> platform.getGames().remove(game));
+        game.getPlatforms().clear();
+
+        // Clear associations with developers
+        game.getDevelopers().forEach(developer -> developer.getGames().remove(game));
+        game.getDevelopers().clear();
+
+        gameRepository.save(game);
         gameRepository.deleteById(id);
     }
+
 
     public List<Game> findGamesByName(String name) {
         return gameRepository.findByNameContainingIgnoreCase(name);

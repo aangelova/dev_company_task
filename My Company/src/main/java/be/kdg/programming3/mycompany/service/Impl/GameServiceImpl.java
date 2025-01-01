@@ -13,6 +13,7 @@ import org.springframework.stereotype.Service;
 
 import jakarta.persistence.EntityManager;
 import jakarta.persistence.PersistenceContext;
+import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
 
@@ -92,9 +93,26 @@ public class GameServiceImpl implements GameService {
     }
 
     @Override
+    @Transactional
     public void deleteGame(int id) {
+        Game game = gameRepository.getGameById(id);
+
+        if (game == null) {
+            throw new IllegalArgumentException("Game not found with id: " + id);
+        }
+
+        // Clear associations with platforms
+        game.getPlatforms().forEach(platform -> platform.getGames().remove(game));
+        game.getPlatforms().clear();
+
+        // Clear associations with developers
+        game.getDevelopers().forEach(developer -> developer.getGames().remove(game));
+        game.getDevelopers().clear();
+
+        entityManager.merge(game);
         gameRepository.deleteGame(id);
     }
+
 
     @Override
     public List<Game> findGamesByName(String name) {

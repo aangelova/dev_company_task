@@ -2,16 +2,12 @@
 -- TRUNCATE TABLE developer CASCADE;
 -- TRUNCATE TABLE game_developer;
 
--- Clear tables only if they exist
+-- Clear tables with proper order to avoid foreign key violations
 DELETE FROM platform_game WHERE 1=1;
 DELETE FROM game_developer WHERE 1=1;
-DELETE FROM developer WHERE 1=1;
-DELETE FROM game WHERE 1=1;
 DELETE FROM platforms WHERE 1=1;
-
-
-
-
+DELETE FROM game WHERE 1=1;
+DELETE FROM developer WHERE 1=1;
 
 
 -- Insert developers
@@ -39,7 +35,7 @@ INSERT INTO game (name, release_date, price, genre, image_name) VALUES
                                                                     ('Far Cry 3', '2012-11-29', 23.99, 'ACTION', 'far_cry_3.jpeg'),
                                                                     ('Microsoft Flight Simulator', '2020-08-18', 54.99, 'SIMULATION', 'microsoft_flight_simulator.jpg');
 
-
+-- Insert game-developer relationships
 INSERT INTO game_developer (game_id, developer_id) VALUES
                                                        ((SELECT id FROM game WHERE name = 'Cyberpunk 2077'), (SELECT id FROM developer WHERE name = 'Alexander')),
                                                        ((SELECT id FROM game WHERE name = 'Cyberpunk 2077'), (SELECT id FROM developer WHERE name = 'Stella')),
@@ -59,14 +55,13 @@ INSERT INTO game_developer (game_id, developer_id) VALUES
                                                        ((SELECT id FROM game WHERE name = 'Microsoft Flight Simulator'), (SELECT id FROM developer WHERE name = 'Hugo')),
                                                        ((SELECT id FROM game WHERE name = 'Microsoft Flight Simulator'), (SELECT id FROM developer WHERE name = 'Anna'));
 
-
 -- Insert platforms
 INSERT INTO platforms (name, manufacturer, release_year) VALUES
                                                              ('PlayStation', 'Sony', 1994),
                                                              ('Xbox', 'Microsoft', 2001),
                                                              ('PC', 'Various', 1981);
 
-
+-- Insert platform-game relationships
 INSERT INTO platform_game (platform_id, game_id) VALUES
                                                      ((SELECT id FROM platforms WHERE name = 'PC'), (SELECT id FROM game WHERE name = 'Cyberpunk 2077')),
                                                      ((SELECT id FROM platforms WHERE name = 'PC'), (SELECT id FROM game WHERE name = 'The Last of Us Part II')),
@@ -84,4 +79,3 @@ INSERT INTO platform_game (platform_id, game_id) VALUES
                                                      ((SELECT id FROM platforms WHERE name = 'Xbox'), (SELECT id FROM game WHERE name = 'FIFA 06')),
                                                      ((SELECT id FROM platforms WHERE name = 'Xbox'), (SELECT id FROM game WHERE name = 'Far Cry 3')),
                                                      ((SELECT id FROM platforms WHERE name = 'Xbox'), (SELECT id FROM game WHERE name = 'Microsoft Flight Simulator'));
-

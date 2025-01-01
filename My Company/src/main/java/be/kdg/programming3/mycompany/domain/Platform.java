@@ -31,6 +31,8 @@ public class Platform {
     )
     private List<Game> games = new ArrayList<>();
 
+
+
     public Platform() {
     }
 

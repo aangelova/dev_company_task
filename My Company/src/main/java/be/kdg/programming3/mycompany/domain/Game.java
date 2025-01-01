@@ -29,6 +29,9 @@ public class Game {
     @Column(name = "image_name", length = 100)
     private String imageName;
 
+    @ManyToMany(mappedBy = "games", cascade = {CascadeType.PERSIST, CascadeType.MERGE})
+    private List<Platform> platforms = new ArrayList<>();
+
     @ManyToMany(cascade = {
             CascadeType.DETACH, CascadeType.MERGE, CascadeType.PERSIST, CascadeType.REFRESH
     })
@@ -40,12 +43,12 @@ public class Game {
     private List<Developer> developers = new ArrayList<>();
 
 
+
     public Game() {
         this.developers = new ArrayList<>();
     }
 
-    @ManyToMany(mappedBy = "games", cascade = {CascadeType.PERSIST, CascadeType.MERGE})
-    private List<Platform> platforms = new ArrayList<>();
+
 
     public List<Platform> getPlatforms() {
         return platforms;
