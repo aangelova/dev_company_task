@@ -21,9 +21,6 @@ public class DeveloperController {
     private final SessionHistory sessionHistory;
     private final GameDeveloperRepository gameDeveloperRepository;
 
-
-
-
     @Autowired
     public DeveloperController(DeveloperService developerService, SessionHistory sessionHistory, GameDeveloperRepository gameDeveloperRepository) {
         this.developerService = developerService;
@@ -31,20 +28,18 @@ public class DeveloperController {
         this.gameDeveloperRepository = gameDeveloperRepository;
     }
 
-
-
     @GetMapping("/developers")
     public String getAllDevelopers(Model model) {
         sessionHistory.addPage("Developers Page");
         model.addAttribute("developers", developerService.getAllDevelopers());
-        return "developers";
+        return "devs/developers";
     }
 
     @GetMapping("/adddeveloper")
     public String addDeveloperForm(Model model) {
         sessionHistory.addPage("Add Developer Form");
         model.addAttribute("developer", new DeveloperViewModel());
-        return "adddeveloper";
+        return "devs/adddeveloper";
     }
 
     @PostMapping("/adddeveloper")
@@ -52,7 +47,7 @@ public class DeveloperController {
                                      BindingResult bindingResult) {
         if (bindingResult.hasErrors()) {
             sessionHistory.addPage("Add Developer Form - Validation Errors");
-            return "adddeveloper";
+            return "devs/adddeveloper";
         }
 
         Developer developer = new Developer();
@@ -66,7 +61,6 @@ public class DeveloperController {
         return "redirect:/developers";
     }
 
-
     @GetMapping("/developers/{id}")
     public String getDeveloperDetails(@PathVariable int id, Model model) {
         Developer developer = developerService.getDeveloperById(id);
@@ -74,9 +68,8 @@ public class DeveloperController {
         sessionHistory.addPage("Developer Details Page");
         model.addAttribute("developer", developer);
         model.addAttribute("games", games);
-        return "developerdetails";
+        return "devs/developerdetails"; // Updated path
     }
-
 
     @GetMapping("/developers/delete/{id}")
     public String deleteDeveloper(@PathVariable int id) {
@@ -88,8 +81,6 @@ public class DeveloperController {
     public String searchDevelopers(@RequestParam("country") String country, Model model) {
         List<Developer> developers = developerService.searchDevelopersByCountry(country);
         model.addAttribute("developers", developers);
-        return "developers";
+        return "devs/developers";
     }
-
-
 }

@@ -5,7 +5,6 @@ import be.kdg.programming3.mycompany.domain.Game;
 import be.kdg.programming3.mycompany.domain.GameGenre;
 import be.kdg.programming3.mycompany.domain.Platform;
 import be.kdg.programming3.mycompany.presentation.session.SessionHistory;
-import be.kdg.programming3.mycompany.presentation.viewmodels.DeveloperViewModel;
 import be.kdg.programming3.mycompany.presentation.viewmodels.GameViewModel;
 import be.kdg.programming3.mycompany.repository.GameDeveloperRepository;
 import be.kdg.programming3.mycompany.service.GameService;
@@ -16,7 +15,6 @@ import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
 import jakarta.validation.Valid;
 
-import java.time.LocalDate;
 import java.util.List;
 
 @Controller
@@ -40,7 +38,7 @@ public class GameController {
     public String showAddGameForm(Model model) {
         sessionHistory.addPage("Add Game Form");
         model.addAttribute("game", new GameViewModel());
-        return "addgame";
+        return "games/addgame";
     }
 
     @PostMapping("/addgame")
@@ -48,7 +46,7 @@ public class GameController {
         if (bindingResult.hasErrors()) {
             System.out.println("Validation errors found: " + bindingResult.getAllErrors());
             sessionHistory.addPage("Add Game Form - Validation Errors");
-            return "addgame";
+            return "games/addgame";
         }
 
 
@@ -65,7 +63,7 @@ public class GameController {
             System.out.println("Error: Invalid genre value provided");
             bindingResult.rejectValue("genre", "error.genre", "Invalid genre value provided");
             sessionHistory.addPage("Add Game Form - Invalid Genre");
-            return "addgame";
+            return "games/addgame";
         }
 
         game.setImageName(gameViewModel.getImageName());
@@ -81,7 +79,7 @@ public class GameController {
         List<Game> games = gameService.getAllGames();
         games.forEach(game -> System.out.println("Game: " + game.getName() + ", Image: " + game.getImageName()));
         model.addAttribute("games", games);
-        return "games";
+        return "games/games";
     }
 
     @GetMapping("/games/filter")
@@ -93,7 +91,7 @@ public class GameController {
         List<Game> filteredGames = gameService.filterGames(genre, releaseYear, price);
         sessionHistory.addPage("Filtered Games");
         model.addAttribute("games", filteredGames);
-        return "games";
+        return "games/games";
     }
 
 
@@ -107,7 +105,7 @@ public class GameController {
         model.addAttribute("game", game);
         model.addAttribute("developers", developers);
         model.addAttribute("platforms", platforms);
-        return "gamedetails";
+        return "games/gamedetails";
     }
 
 
@@ -121,7 +119,7 @@ public class GameController {
     public String searchGames(@RequestParam("name") String name, Model model) {
         List<Game> games = gameService.findGamesByName(name);
         model.addAttribute("games", games);
-        return "games";
+        return "games/games";
     }
 
 
