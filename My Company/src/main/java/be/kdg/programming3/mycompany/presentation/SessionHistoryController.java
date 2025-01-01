@@ -19,7 +19,7 @@ public class SessionHistoryController {
     @GetMapping("/sessionhistory")
     public String getSessionHistory(Model model) {
         model.addAttribute("pageHistory", sessionHistory.getPageHistory());
-        return "sessionhistory";
+        return "log/sessionhistory";
     }
 
 }
