@@ -37,11 +37,6 @@ public class GameJdbcRepository implements GameRepository {
     }
 
 
-//    @Override
-//    public void addGame(Game game) {
-//        String sql = "INSERT INTO game (name, release_date, price, genre, image_name) VALUES (?, ?, ?, ?, ?)";
-//        jdbcTemplate.update(sql, game.getName(), game.getReleaseDate(), game.getPrice(), game.getGenre().toString(), game.getImageName());
-//    }
 
     @Override
     public void addGame(Game game) {

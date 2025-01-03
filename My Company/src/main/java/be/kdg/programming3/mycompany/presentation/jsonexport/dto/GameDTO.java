@@ -10,7 +10,6 @@ public class GameDTO {
     private String genre;
     private String imageName;
 
-    // Constructor
     public GameDTO(int id, String name, LocalDate releaseDate, double price, String genre, String imageName) {
         this.id = id;
         this.name = name;
@@ -20,7 +19,6 @@ public class GameDTO {
         this.imageName = imageName;
     }
 
-    // Getters and Setters
     public int getId() {
         return id;
     }

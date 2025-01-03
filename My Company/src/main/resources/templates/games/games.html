@@ -1,44 +1,42 @@
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org" lang="en">
 <head>
-  <title>All Games</title>
+  <title th:text="#{games.pageTitle}">All Games</title>
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
   <link rel="stylesheet" href="/css/games.css">
   <link rel="stylesheet" href="/css/navbar.css">
   <link rel="stylesheet" href="/css/footer.css">
+  <link rel="icon" href="/images/design/logo-a.png" type="image/png">
 </head>
 <body>
 <header>
-  All Games
-
+  <h1 th:text="#{games.pageTitle}">All Games</h1>
   <div th:replace="fragments/navbar :: navbar"></div>
-
 </header>
 
-
 <div class="container mt-4">
-  <h1 class="text-center">Games</h1>
+  <h1 class="text-center" th:text="#{games.pageTitle}">Games</h1>
 
   <!-- Search Bar -->
   <form th:action="@{/games/search}" method="get" class="form-inline">
-    <input type="text" name="name" class="form-control" placeholder="Search by game name" required>
-    <button type="submit" class="btn btn-primary">Search</button>
+    <input type="text" name="name" class="form-control" th:placeholder="#{search.placeholder}" required>
+    <button type="submit" class="btn btn-primary" th:text="#{search.button}">Search</button>
   </form>
 
   <!-- Filter Form -->
   <form th:action="@{/games/filter}" method="get" class="form-inline">
     <select id="genre" name="genre" class="form-select">
-      <option value="" th:selected="${#strings.isEmpty(genre)}">All</option>
-      <option value="ACTION" th:selected="${genre == 'ACTION'}">Action</option>
-      <option value="RPG" th:selected="${genre == 'RPG'}">RPG</option>
-      <option value="ADVENTURE" th:selected="${genre == 'ADVENTURE'}">Adventure</option>
-      <option value="SIMULATION" th:selected="${genre == 'SIMULATION'}">Simulation</option>
-      <option value="SPORTS" th:selected="${genre == 'SPORTS'}">Sports</option>
+      <option value="" th:selected="${#strings.isEmpty(genre)}" th:text="#{filter.all}">All</option>
+      <option value="ACTION" th:selected="${genre == 'ACTION'}" th:text="#{filter.action}">Action</option>
+      <option value="RPG" th:selected="${genre == 'RPG'}" th:text="#{filter.rpg}">RPG</option>
+      <option value="ADVENTURE" th:selected="${genre == 'ADVENTURE'}" th:text="#{filter.adventure}">Adventure</option>
+      <option value="SIMULATION" th:selected="${genre == 'SIMULATION'}" th:text="#{filter.simulation}">Simulation</option>
+      <option value="SPORTS" th:selected="${genre == 'SPORTS'}" th:text="#{filter.sports}">Sports</option>
     </select>
-    <input type="number" id="releaseYear" name="releaseYear" class="form-control" th:value="${releaseYear}" placeholder="e.g. 2020">
-    <input type="number" step="0.01" id="price" name="price" class="form-control" th:value="${price}" placeholder="e.g. 59.99">
-    <button type="submit" class="btn btn-primary">Filter</button>
-    <a th:href="@{/games}" class="btn btn-clear">Clear</a>
+    <input type="number" id="releaseYear" name="releaseYear" class="form-control" th:value="${releaseYear}" th:placeholder="#{filter.year}">
+    <input type="number" step="0.01" id="price" name="price" class="form-control" th:value="${price}" th:placeholder="#{filter.price}">
+    <button type="submit" class="btn btn-primary" th:text="#{filter.button}">Filter</button>
+    <a th:href="@{/games}" class="btn btn-clear" th:text="#{filter.clear}">Clear</a>
   </form>
 
   <!-- Game Cards -->
@@ -48,17 +46,16 @@
         <img th:src="@{|/images/${game.imageName}|}" class="card-img-top" alt="Game Image">
         <div class="card-body">
           <h5 class="card-title" th:text="${game.name}"></h5>
-          <p class="card-text"><strong>Genre:</strong> <span th:text="${game.genre}"></span></p>
-          <p class="card-text"><strong>Release Date:</strong> <span th:text="${game.releaseDate}"></span></p>
-          <p class="card-text"><strong>Price:</strong> $<span th:text="${game.price}"></span></p>
-          <a th:href="@{/games/{id}(id=${game.id})}" class="btn btn-primary">View Details</a>
-          <a th:href="@{/games/delete/{id}(id=${game.id})}" class="btn btn-danger">Delete</a>
+          <p class="card-text"><strong th:text="#{games.genre}">Genre:</strong> <span th:text="${game.genre}"></span></p>
+          <p class="card-text"><strong th:text="#{games.releaseDate}">Release Date:</strong> <span th:text="${game.releaseDate}"></span></p>
+          <p class="card-text"><strong th:text="#{games.price}">Price:</strong> $<span th:text="${game.price}"></span></p>
+          <a th:href="@{/games/{id}(id=${game.id})}" class="btn btn-primary" th:text="#{games.viewDetails}">View Details</a>
+          <a th:href="@{/games/delete/{id}(id=${game.id})}" class="btn btn-danger" th:text="#{games.delete}">Delete</a>
         </div>
       </div>
     </div>
   </div>
 </div>
-
 
 <div th:replace="fragments/footer :: footer"></div>
 

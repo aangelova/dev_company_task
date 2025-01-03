@@ -50,9 +50,10 @@ CREATE TABLE platform_game (
                                FOREIGN KEY(game_id) REFERENCES game(id) ON DELETE CASCADE
 );
 
--- Reset auto-increment sequences (if necessary)
+-- Reset auto-increment sequences
 ALTER TABLE game ALTER COLUMN id RESTART WITH (SELECT MAX(id) + 1 FROM game);
 ALTER TABLE platforms ALTER COLUMN id RESTART WITH (SELECT MAX(id) + 1 FROM platforms);
 
--- Optional cleanup for initial rows
-DELETE FROM game WHERE id = 1;
+
+-- -- Optional cleanup for initial rows
+-- DELETE FROM game WHERE id = 1;

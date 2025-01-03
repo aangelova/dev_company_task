@@ -1,13 +1,15 @@
 <!DOCTYPE html>
-<html>
+<html xmlns:th="http://www.thymeleaf.org">
 <head>
-    <title>Database Error</title>
+    <title th:text="#{error.pageTitle_db}">Database Error</title>
     <link rel="stylesheet" href="/css/error.css">
-
+    <link rel="icon" href="/images/design/logo-a.png" type="image/png">
 </head>
 <body>
-<h1>Database Error</h1>
-<p>Sorry, a database error occurred. Please try again later.</p>
-<a href="/" class="back-arrow">← Back to Home</a>
+<h1 th:text="#{error.title_db}">Database Error</h1>
+<p th:text="#{error.message_db}">Sorry, a database error occurred. Please try again later.</p>
+<a href="/" class="back-arrow">
+    ← <span th:text="#{error.backToHome}">Back to Home</span>
+</a>
 </body>
 </html>

@@ -6,6 +6,7 @@
   <link rel="stylesheet" href="/css/navbar.css">
   <link rel="stylesheet" href="/css/footer.css">
   <link rel="stylesheet" href="/css/game-details.css">
+  <link rel="icon" href="/images/design/logo-a.png" type="image/png">
 </head>
 <body>
 
@@ -24,15 +25,15 @@
         <img th:src="@{|/images/${game.imageName}|}" class="card-img-top" alt="Game Image">
         <div class="card-body">
           <p class="card-text">
-            <strong th:text="#{gamedetails.genre}"></strong>: <span th:text="${game.genre}"></span>
+            <strong th:text="#{gamedetails.genre}">Genre:</strong>: <span th:text="${game.genre}"></span>
           </p>
           <p class="card-text">
-            <strong th:text="#{gamedetails.releaseDate}"></strong>: <span th:text="${game.releaseDate}"></span>
+            <strong th:text="#{gamedetails.releaseDate}">Release Date:</strong>: <span th:text="${game.releaseDate}"></span>
           </p>
           <p class="card-text">
-            <strong th:text="#{gamedetails.price}"></strong>: $<span th:text="${game.price}"></span>
+            <strong th:text="#{gamedetails.price}">Price:</strong>: $<span th:text="${game.price}"></span>
           </p>
-          <h5 class="card-title mt-4" th:text="#{gamedetails.developers}"></h5>
+          <h5 class="card-title mt-4" th:text="#{gamedetails.developers}">Developers</h5>
           <ul class="list-group list-group-flush mt-3">
             <li class="list-group-item" th:each="developer : ${game.developers}">
               <a th:href="@{/developers/{id}(id=${developer.id})}" th:text="${developer.name}" class="text-decoration-none"></a>

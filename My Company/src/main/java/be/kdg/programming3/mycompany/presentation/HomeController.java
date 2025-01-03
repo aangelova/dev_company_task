@@ -17,6 +17,6 @@ public class HomeController {
     @GetMapping("/")
     public String index() {
         sessionHistory.addPage("Home Page");
-        return "index"; // Refers to index.html in src/main/resources/templates
+        return "index";
     }
 }

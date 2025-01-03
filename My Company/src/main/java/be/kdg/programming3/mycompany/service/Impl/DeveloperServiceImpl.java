@@ -51,7 +51,7 @@ public class DeveloperServiceImpl implements DeveloperService {
     }
 
     @Override
-    @Transactional // Add this annotation
+    @Transactional
     public void deleteDeveloper(int id) {
         developerRepository.deleteDeveloper(id);
     }

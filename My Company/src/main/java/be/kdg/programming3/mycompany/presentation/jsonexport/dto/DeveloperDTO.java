@@ -7,7 +7,6 @@ public class DeveloperDTO {
     private String country;
     private String imageName;
 
-    // Constructor
     public DeveloperDTO(int id, String name, int foundedYear, String country, String imageName) {
         this.id = id;
         this.name = name;

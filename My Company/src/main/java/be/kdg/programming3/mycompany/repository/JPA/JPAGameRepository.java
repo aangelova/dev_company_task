@@ -54,7 +54,7 @@ public class JPAGameRepository implements GameRepository {
             for (Developer developer : game.getDevelopers()) {
                 developer.getGames().remove(game);
             }
-            game.getDevelopers().clear(); // Clear the relationship list to avoid constraint violations
+            game.getDevelopers().clear(); // Clear the relationship list
 
             // remove the game
             entityManager.remove(game);
