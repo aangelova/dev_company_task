@@ -88,3 +88,11 @@ button[type="submit"]:hover {
     background-color: rgba(255, 255, 255, 0.3);
     box-shadow: 0 6px 12px rgba(255, 255, 255, 0.5);
 }
+
+input.form-control,
+input[type="number"].form-control {
+    color: #48464c !important;
+    background-color: rgba(255, 255, 255, 0.2) !important;
+}
+
+
