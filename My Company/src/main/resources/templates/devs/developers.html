@@ -46,7 +46,12 @@
           </p>
           <div class="mt-auto d-flex justify-content-between">
             <a th:href="@{/developers/{id}(id=${developer.id})}" class="btn btn-primary mt-2" th:text="#{developers.viewDetails}">View Details</a>
-            <a th:href="@{/developers/delete/{id}(id=${developer.id})}" class="btn btn-danger mt-2" th:text="#{developers.delete}">Delete</a>
+            <a th:href="@{/developers/delete/{id}(id=${developer.id})}"
+               class="btn btn-danger mt-2"
+               th:text="#{developers.delete}"
+               onclick="return confirm('Are you sure you want to delete this developer?');">
+              Delete
+            </a>
           </div>
         </div>
       </div>
