@@ -23,29 +23,42 @@
     <div class="col-md-6 offset-md-3">
       <div class="card">
         <img th:src="@{|/images/${game.imageName}|}" class="card-img-top" alt="Game Image">
+
         <div class="card-body">
-          <p class="card-text">
-            <strong th:text="#{gamedetails.genre}">Genre:</strong>: <span th:text="${game.genre}"></span>
-          </p>
-          <p class="card-text">
-            <strong th:text="#{gamedetails.releaseDate}">Release Date:</strong>: <span th:text="${game.releaseDate}"></span>
-          </p>
-          <p class="card-text">
-            <strong th:text="#{gamedetails.price}">Price:</strong>: $<span th:text="${game.price}"></span>
-          </p>
-          <h5 class="card-title mt-4" th:text="#{gamedetails.developers}">Developers</h5>
-          <ul class="list-group list-group-flush mt-3">
-            <li class="list-group-item" th:each="developer : ${game.developers}">
-              <a th:href="@{/developers/{id}(id=${developer.id})}" th:text="${developer.name}" class="text-decoration-none"></a>
-            </li>
-          </ul>
+          <div class="row">
+            <!-- Left column -->
+            <div class="col-md-6">
+              <p class="card-text">
+                <strong th:text="#{gamedetails.genre}">Genre</strong>
+                <span th:text="${game.genre}"></span>
+              </p>
+              <p class="card-text">
+                <strong th:text="#{gamedetails.releaseDate}">Release Date</strong>
+                <span th:text="${game.releaseDate}"></span>
+              </p>
+              <p class="card-text">
+                <strong th:text="#{gamedetails.price}">Price</strong>
+                $<span th:text="${game.price}"></span>
+              </p>
+            </div>
 
-          <h5 class="card-title mt-4" th:text="#{gamedetails.platforms}">Platforms</h5>
-          <ul class="list-group list-group-flush mt-3">
-            <li class="list-group-item" th:each="platform : ${platforms}" th:text="${platform.name}"></li>
-          </ul>
+            <!-- Right column -->
+            <div class="col-md-6">
+              <h5 class="card-title" th:text="#{gamedetails.developers}">Developers</h5>
+              <ul class="list-group list-group-flush">
+                <li class="list-group-item" th:each="developer : ${game.developers}">
+                  <a th:href="@{/developers/{id}(id=${developer.id})}" th:text="${developer.name}" class="text-decoration-none"></a>
+                </li>
+              </ul>
 
+              <h5 class="card-title mt-3" th:text="#{gamedetails.platforms}">Platforms</h5>
+              <ul class="list-group list-group-flush">
+                <li class="list-group-item" th:each="platform : ${platforms}" th:text="${platform.name}"></li>
+              </ul>
+            </div>
+          </div>
         </div>
+
       </div>
     </div>
   </div>

@@ -131,7 +131,7 @@ Create a new user using postgresql with all privileges
 (or modify the application-prod.properties and application-springdata.properties files with your own user and password)
 
 * user: postgres
-* password: Aleksandra_123
+* password: Aleksandra_1234
 
 * URL: jdbc:postgresql://localhost:5432/postgres
 

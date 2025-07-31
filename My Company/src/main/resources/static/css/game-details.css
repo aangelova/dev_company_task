@@ -140,3 +140,13 @@ footer {
     backdrop-filter: blur(10px);
     border-radius: 20px 20px 0 0;
 }
+
+.card-text strong,
+.card-title {
+    color: #BFA8DA !important;
+}
+.card-text strong::after {
+    content: ":";
+    color: #BFA8DA;
+    margin-right: 5px;
+}
