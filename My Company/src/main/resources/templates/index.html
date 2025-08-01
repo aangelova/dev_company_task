@@ -23,11 +23,28 @@
 <div class="welcome-section">
   <h1 class="welcome-title" th:text="#{welcome.title}">Welcome!</h1>
   <div class="arrow-container">
-    <a href="#export-section" class="arrow-link">
+    <a href="javascript:void(0)" class="arrow-link">
       <span id="scroll-arrow" class="arrow down"></span>
     </a>
   </div>
+
 </div>
+
+
+<!-- About Section -->
+<div id="about-section" class="about-section">
+  <h2 class="about-title" th:text="#{about.title}">About Us</h2>
+  <p th:utext="#{about.description}"></p>
+  <div class="arrow-container">
+    <a href="#export-section" class="arrow-link">
+      <span class="arrow down"></span>
+    </a>
+  </div>
+</div>
+
+
+
+
 
 <!-- Export Data Section -->
 <div id="export-section" class="export-section">

@@ -1,33 +1,39 @@
 const scrollArrow = document.getElementById('scroll-arrow');
+const welcomeSection = document.querySelector('.welcome-section');
+const aboutSection = document.getElementById('about-section');
 const exportSection = document.getElementById('export-section');
 
-let isAtBottom = false;
+let currentSection = 'welcome';
 
 scrollArrow.addEventListener('click', () => {
-    if (!isAtBottom) {
+    if (currentSection === 'welcome') {
+        aboutSection.scrollIntoView({ behavior: 'smooth' });
+        currentSection = 'about';
+    } else if (currentSection === 'about') {
         exportSection.scrollIntoView({ behavior: 'smooth' });
-        isAtBottom = true;
-        scrollArrow.classList.remove('down');
-        scrollArrow.classList.add('up');
+        currentSection = 'export';
     } else {
         window.scrollTo({ top: 0, behavior: 'smooth' });
-        isAtBottom = false;
-        scrollArrow.classList.remove('up');
-        scrollArrow.classList.add('down');
+        currentSection = 'welcome';
     }
 });
 
 window.addEventListener('scroll', () => {
-    const exportSectionTop = exportSection.getBoundingClientRect().top;
+    const aboutTop = aboutSection.getBoundingClientRect().top;
+    const exportTop = exportSection.getBoundingClientRect().top;
     const windowHeight = window.innerHeight;
 
-    if (exportSectionTop <= windowHeight / 2) {
+    if (exportTop <= windowHeight / 2) {
+        currentSection = 'export';
         scrollArrow.classList.remove('down');
         scrollArrow.classList.add('up');
-        isAtBottom = true;
-    } else {
+    } else if (aboutTop <= windowHeight / 2) {
+        currentSection = 'about';
         scrollArrow.classList.remove('up');
         scrollArrow.classList.add('down');
-        isAtBottom = false;
+    } else {
+        currentSection = 'welcome';
+        scrollArrow.classList.remove('up');
+        scrollArrow.classList.add('down');
     }
 });
