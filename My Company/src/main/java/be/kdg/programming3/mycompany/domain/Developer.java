@@ -4,10 +4,16 @@ import jakarta.persistence.*;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+
 
 @Entity
 @Table(name = "developer")
 public class Developer {
+
+    private static final Logger logger = LoggerFactory.getLogger(Developer.class);
+
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -40,6 +46,8 @@ public class Developer {
         this.foundedYear = foundedYear;
         this.country = country;
         this.imageName = imageName;
+        logger.info("Created new Developer: {} ({}, {}, {})", name, foundedYear, country, imageName);
+
     }
 
     public int getId() {
@@ -94,6 +102,8 @@ public class Developer {
         if (!games.contains(game)) {
             games.add(game);
             game.getDevelopers().add(this);
+            logger.info("Added game '{}' to developer '{}'", game.getName(), this.name);
+
         }
     }
 
@@ -101,6 +111,8 @@ public class Developer {
         if (games.contains(game)) {
             games.remove(game);
             game.getDevelopers().remove(this);
+            logger.info("Removed game '{}' from developer '{}'", game.getName(), this.name);
+
         }
     }
 

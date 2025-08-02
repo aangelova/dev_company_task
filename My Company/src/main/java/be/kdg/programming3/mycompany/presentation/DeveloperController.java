@@ -9,6 +9,8 @@ import be.kdg.programming3.mycompany.repository.SpringData.GameRepository;
 import be.kdg.programming3.mycompany.service.DeveloperService;
 
 import jakarta.validation.Valid;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
@@ -19,6 +21,8 @@ import java.util.List;
 
 @Controller
 public class DeveloperController {
+    private static final Logger logger = LoggerFactory.getLogger(DeveloperController.class);
+
     private final DeveloperService developerService;
     private final SessionHistory sessionHistory;
     private final GameDeveloperRepository gameDeveloperRepository;
@@ -39,6 +43,7 @@ public class DeveloperController {
 
     @GetMapping("/developers")
     public String getAllDevelopers(Model model) {
+        logger.info("Loading all developers...");
         sessionHistory.addPage("Developers Page");
         model.addAttribute("developers", developerService.getAllDevelopers());
         return "devs/developers";
@@ -46,6 +51,7 @@ public class DeveloperController {
 
     @GetMapping("/adddeveloper")
     public String addDeveloperForm(Model model) {
+        logger.info("Opening developer form...");
         sessionHistory.addPage("Add Developer Form");
         model.addAttribute("developer", new DeveloperViewModel());
         model.addAttribute("allGames", gameRepository.findAll());
@@ -56,7 +62,10 @@ public class DeveloperController {
     public String addDeveloperSubmit(@ModelAttribute("developer") @Valid DeveloperViewModel developerViewModel,
                                      BindingResult bindingResult,
                                      Model model) {
+        logger.info("Submitting new developer: {}", developerViewModel.getName());
+
         if (bindingResult.hasErrors()) {
+            logger.warn("Validation failed for developer form: {}", bindingResult.getAllErrors());
             model.addAttribute("allGames", gameRepository.findAll());
             sessionHistory.addPage("Add Developer Form - Validation Errors");
             return "devs/adddeveloper";
@@ -68,24 +77,32 @@ public class DeveloperController {
         developer.setCountry(developerViewModel.getCountry());
         developer.setImageName(developerViewModel.getImageName());
 
-        List<Game> selectedGames = gameRepository.findAllById(developerViewModel.getGameIds());
+        List<Integer> gameIds = developerViewModel.getGameIds();
+        logger.info("Selected game IDs: {}", gameIds);
+
+        List<Game> selectedGames = gameRepository.findAllById(gameIds);
+        logger.info("Fetched {} games from database", selectedGames.size());
 
         for (Game game : selectedGames) {
+            logger.debug("Adding game '{}' to developer '{}'", game.getName(), developer.getName());
             developer.addGame(game);
         }
 
         developerService.addDeveloper(developer);
+        logger.info("Successfully added developer: {}", developer.getName());
+
         sessionHistory.addPage("Developer Added: " + developer.getName());
         return "redirect:/developers";
     }
 
-
     @GetMapping("/developers/{id}")
     public String getDeveloperDetails(@PathVariable int id, Model model) {
-        Developer developer = developerService.getDeveloperById(id);
+        logger.info("Loading details for developer ID: {}", id);
 
+        Developer developer = developerService.getDeveloperById(id);
         List<Game> games = developer.getGames();
 
+        logger.info("Developer '{}' is associated with {} games", developer.getName(), games.size());
 
         sessionHistory.addPage("Developer Details Page");
         model.addAttribute("developer", developer);
@@ -95,12 +112,14 @@ public class DeveloperController {
 
     @GetMapping("/developers/delete/{id}")
     public String deleteDeveloper(@PathVariable int id) {
+        logger.warn("Deleting developer with ID: {}", id);
         developerService.deleteDeveloper(id);
         return "redirect:/developers";
     }
 
     @GetMapping("/developers/search")
     public String searchDevelopers(@RequestParam("country") String country, Model model) {
+        logger.info("Searching developers by country: {}", country);
         List<Developer> developers = developerService.searchDevelopersByCountry(country);
         model.addAttribute("developers", developers);
         return "devs/developers";

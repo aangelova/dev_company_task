@@ -10,17 +10,21 @@ import be.kdg.programming3.mycompany.repository.GameDeveloperRepository;
 import be.kdg.programming3.mycompany.repository.SpringData.DeveloperRepository;
 import be.kdg.programming3.mycompany.service.GameService;
 
-import org.springframework.ui.Model;
+import jakarta.validation.Valid;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
 import org.springframework.validation.BindingResult;
 import org.springframework.web.bind.annotation.*;
-import jakarta.validation.Valid;
 
 import java.util.List;
 
 @Controller
 public class GameController {
+    private static final Logger logger = LoggerFactory.getLogger(GameController.class);
+
     private final GameService gameService;
     private final SessionHistory sessionHistory;
     private final GameDeveloperRepository gameDeveloperRepository;
@@ -39,6 +43,7 @@ public class GameController {
 
     @GetMapping("/addgame")
     public String showAddGameForm(Model model) {
+        logger.info("Displaying Add Game Form");
         sessionHistory.addPage("Add Game Form");
         model.addAttribute("game", new GameViewModel());
         model.addAttribute("allDevelopers", developerRepository.findAll());
@@ -51,7 +56,7 @@ public class GameController {
                           Model model) {
 
         if (bindingResult.hasErrors()) {
-            System.out.println("Validation errors found: " + bindingResult.getAllErrors());
+            logger.warn("Validation errors while adding game: {}", bindingResult.getAllErrors());
             model.addAttribute("allDevelopers", developerRepository.findAll());
             sessionHistory.addPage("Add Game Form - Validation Errors");
             return "games/addgame";
@@ -66,7 +71,7 @@ public class GameController {
             GameGenre genre = GameGenre.valueOf(gameViewModel.getGenre().toUpperCase());
             game.setGenre(genre);
         } catch (IllegalArgumentException e) {
-            System.out.println("Error: Invalid genre value provided");
+            logger.error("Invalid genre value: {}", gameViewModel.getGenre(), e);
             bindingResult.rejectValue("genre", "error.genre", "Invalid genre value provided");
             model.addAttribute("allDevelopers", developerRepository.findAll());
             sessionHistory.addPage("Add Game Form - Invalid Genre");
@@ -76,14 +81,15 @@ public class GameController {
         game.setImageName(gameViewModel.getImageName());
 
         List<Developer> selectedDevelopers = developerRepository.findAllById(gameViewModel.getDeveloperIds());
+        logger.info("Selected developer IDs: {}", gameViewModel.getDeveloperIds());
 
         for (Developer developer : selectedDevelopers) {
+            logger.debug("Adding developer '{}' to game '{}'", developer.getName(), game.getName());
             game.getDevelopers().add(developer);
             developer.getGames().add(game);
         }
 
-
-        System.out.println("Adding game: " + game);
+        logger.info("Saving new game: {}", game.getName());
         gameService.addGame(game);
         sessionHistory.addPage("Game Added: " + game.getName());
 
@@ -94,7 +100,7 @@ public class GameController {
     public String getAllGames(Model model) {
         sessionHistory.addPage("Games Page");
         List<Game> games = gameService.getAllGames();
-        games.forEach(game -> System.out.println("Game: " + game.getName() + ", Image: " + game.getImageName()));
+        games.forEach(game -> logger.debug("Game: {}, Image: {}", game.getName(), game.getImageName()));
         model.addAttribute("games", games);
         return "games/games";
     }
@@ -104,7 +110,7 @@ public class GameController {
                               @RequestParam(required = false) Integer releaseYear,
                               @RequestParam(required = false) Double price,
                               Model model) {
-        System.out.println("Filter criteria - Genre: " + genre + ", Year: " + releaseYear + ", Price: " + price);
+        logger.info("Filtering games - Genre: {}, Year: {}, Price: {}", genre, releaseYear, price);
         List<Game> filteredGames = gameService.filterGames(genre, releaseYear, price);
         sessionHistory.addPage("Filtered Games");
         model.addAttribute("games", filteredGames);
@@ -114,9 +120,12 @@ public class GameController {
     @GetMapping("/games/{id}")
     public String getGameDetails(@PathVariable int id, Model model) {
         Game game = gameService.getGameById(id);
+        logger.info("Loading game details for game ID {}", id);
+
         List<Developer> developers = gameDeveloperRepository.getDevelopersByGameId(id);
         game.setDevelopers(developers);
         List<Platform> platforms = game.getPlatforms();
+
         sessionHistory.addPage("Game Details Page");
         model.addAttribute("game", game);
         model.addAttribute("developers", developers);
@@ -126,12 +135,14 @@ public class GameController {
 
     @GetMapping("/games/delete/{id}")
     public String deleteGame(@PathVariable int id) {
+        logger.warn("Deleting game with ID {}", id);
         gameService.deleteGame(id);
         return "redirect:/games";
     }
 
     @GetMapping("/games/search")
     public String searchGames(@RequestParam("name") String name, Model model) {
+        logger.info("Searching games with name containing '{}'", name);
         List<Game> games = gameService.findGamesByName(name);
         model.addAttribute("games", games);
         return "games/games";
