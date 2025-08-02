@@ -5,6 +5,8 @@ import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 
 import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 public class GameViewModel {
     @NotEmpty(message = "{game.name.notEmpty}")
@@ -62,4 +64,15 @@ public class GameViewModel {
     public void setImageName(@NotEmpty(message = "{game.imageName.notEmpty}") String imageName) {
         this.imageName = imageName;
     }
+
+    private List<Integer> developerIds = new ArrayList<>();
+
+    public List<Integer> getDeveloperIds() {
+        return developerIds;
+    }
+
+    public void setDeveloperIds(List<Integer> developerIds) {
+        this.developerIds = developerIds;
+    }
+
 }

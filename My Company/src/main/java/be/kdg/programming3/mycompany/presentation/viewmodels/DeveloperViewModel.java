@@ -2,6 +2,9 @@ package be.kdg.programming3.mycompany.presentation.viewmodels;
 
 import jakarta.validation.constraints.*;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class DeveloperViewModel {
     @NotEmpty(message = "{developer.name.notEmpty}")
     private String name;
@@ -49,5 +52,17 @@ public class DeveloperViewModel {
     public void setImageName(@NotEmpty(message = "{developer.imageName.notEmpty}") String imageName) {
         this.imageName = imageName;
     }
+
+
+    private List<Integer> gameIds = new ArrayList<>();
+
+    public List<Integer> getGameIds() {
+        return gameIds;
+    }
+
+    public void setGameIds(List<Integer> gameIds) {
+        this.gameIds = gameIds;
+    }
+
 }
 

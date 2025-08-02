@@ -36,6 +36,21 @@
           <div class="text-danger" th:if="${#fields.hasErrors('releaseDate')}" th:errors="*{releaseDate}"></div>
         </div>
 
+
+        <div class="mb-3">
+          <label for="developerIds" class="form-label">Select Developer(s)</label>
+          <select multiple class="form-control" id="developerIds" name="developerIds"
+                  th:field="*{developerIds}">
+            <option th:each="dev : ${allDevelopers}"
+                    th:value="${dev.id}"
+                    th:text="${dev.name}">
+            </option>
+          </select>
+          <small class="form-text text-light">Hold Ctrl (or Cmd ⌘ on Mac) to select multiple</small>
+        </div>
+
+
+
         <div class="mb-3">
           <label for="price" class="form-label" th:text="#{addgame.priceLabel}">Price</label>
           <input type="number" class="form-control" id="price" th:field="*{price}" th:placeholder="#{addgame.pricePlaceholder}">
