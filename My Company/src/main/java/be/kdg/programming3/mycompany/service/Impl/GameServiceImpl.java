@@ -3,6 +3,7 @@ package be.kdg.programming3.mycompany.service.Impl;
 import be.kdg.programming3.mycompany.domain.Developer;
 import be.kdg.programming3.mycompany.domain.Game;
 import be.kdg.programming3.mycompany.domain.GameGenre;
+import be.kdg.programming3.mycompany.domain.Platform;
 import be.kdg.programming3.mycompany.exception.DuplicateGameNameException;
 import be.kdg.programming3.mycompany.repository.DeveloperRepository;
 import be.kdg.programming3.mycompany.repository.GameDeveloperRepository;
@@ -14,6 +15,7 @@ import jakarta.persistence.PersistenceContext;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -125,7 +127,6 @@ public class GameServiceImpl implements GameService {
         return gameRepository.findByNameContainingIgnoreCase(name);
     }
 
-    // 🔽 ADDED METHODS FOR DEVELOPERS 🔽
 
     @Override
     public List<Developer> getAllDevelopers() {
@@ -146,5 +147,22 @@ public class GameServiceImpl implements GameService {
     public List<Game> findGamesByDeveloperName(String developerName) {
         return gameRepository.findGamesByDeveloperName(developerName);
     }
+
+    @Override
+    public List<Platform> getAllPlatforms() {
+        return gameRepository.getAllGames().stream()
+                .flatMap(game -> game.getPlatforms().stream())
+                .distinct()
+                .toList();
+    }
+
+    @Override
+    public List<Platform> getPlatformsByIds(List<Integer> ids) {
+        return getAllPlatforms().stream()
+                .filter(p -> ids.contains(p.getId()))
+                .toList();
+    }
+
+
 
 }

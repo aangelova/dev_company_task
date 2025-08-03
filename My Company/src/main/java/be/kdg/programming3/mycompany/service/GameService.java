@@ -2,6 +2,7 @@ package be.kdg.programming3.mycompany.service;
 
 import be.kdg.programming3.mycompany.domain.Developer;
 import be.kdg.programming3.mycompany.domain.Game;
+import be.kdg.programming3.mycompany.domain.Platform;
 
 import java.util.List;
 
@@ -21,6 +22,10 @@ public interface GameService {
     List<Developer> getAllDevelopers();
     List<Developer> getDevelopersByIds(List<Integer> ids);
     List<Developer> getDevelopersByGameId(int gameId);
+
+    List<Platform> getAllPlatforms();
+    List<Platform> getPlatformsByIds(List<Integer> ids);
+
 }
 
 

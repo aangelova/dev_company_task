@@ -18,7 +18,7 @@ public class DeveloperServiceSpringDataImpl implements DeveloperService {
 
     private final DeveloperRepository developerRepository;
     private final GameRepository gameRepository;
-    private final GameDeveloperRepository gameDeveloperRepository; // Added this repository
+    private final GameDeveloperRepository gameDeveloperRepository;
 
     public DeveloperServiceSpringDataImpl(
             DeveloperRepository developerRepository,

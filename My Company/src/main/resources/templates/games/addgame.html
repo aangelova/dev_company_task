@@ -67,6 +67,19 @@
         </div>
 
         <div class="mb-3">
+          <label for="platformIds" class="form-label">Select Platform(s)</label>
+          <select multiple class="form-control" id="platformIds" name="platformIds"
+                  th:field="*{platformIds}">
+            <option th:each="platform : ${allPlatforms}"
+                    th:value="${platform.id}"
+                    th:text="${platform.name + ' (' + platform.manufacturer + ')'}">
+            </option>
+          </select>
+          <small class="form-text text-light">Hold Ctrl (or Cmd ⌘ on Mac) to select multiple</small>
+        </div>
+
+
+        <div class="mb-3">
           <label for="imageName" class="form-label" th:text="#{addgame.imageLabel}">Image File Name</label>
           <input type="text" class="form-control" id="imageName" th:field="*{imageName}" th:placeholder="#{addgame.imagePlaceholder}">
           <div class="text-danger" th:if="${#fields.hasErrors('imageName')}" th:errors="*{imageName}"></div>

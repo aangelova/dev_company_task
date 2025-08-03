@@ -75,4 +75,15 @@ public class GameViewModel {
         this.developerIds = developerIds;
     }
 
+    private List<Integer> platformIds = new ArrayList<>();
+
+    public List<Integer> getPlatformIds() {
+        return platformIds;
+    }
+
+    public void setPlatformIds(List<Integer> platformIds) {
+        this.platformIds = platformIds;
+    }
+
+
 }

@@ -33,6 +33,7 @@ public class GameController {
         sessionHistory.addPage("Add Game Form");
         model.addAttribute("game", new GameViewModel());
         model.addAttribute("allDevelopers", gameService.getAllDevelopers());
+        model.addAttribute("allPlatforms", gameService.getAllPlatforms());
         return "games/addgame";
     }
 
@@ -66,6 +67,13 @@ public class GameController {
             game.getDevelopers().add(developer);
             developer.getGames().add(game);
         }
+
+        List<Platform> selectedPlatforms = gameService.getPlatformsByIds(gameViewModel.getPlatformIds());
+        for (Platform platform : selectedPlatforms) {
+            game.getPlatforms().add(platform);
+            platform.getGames().add(game);
+        }
+
 
         gameService.addGame(game);
         sessionHistory.addPage("Game Added: " + game.getName());

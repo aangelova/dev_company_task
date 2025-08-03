@@ -19,7 +19,6 @@ import java.util.List;
 public class DeveloperServiceImpl implements DeveloperService {
     private final DeveloperRepository developerRepository;
     private final GameDeveloperRepository gameDeveloperRepository;
-//    private final be.kdg.programming3.mycompany.repository.JDBC.GameJdbcRepository gameRepository;
     private final GameRepository gameRepository;
 
     @Autowired

@@ -3,6 +3,7 @@ package be.kdg.programming3.mycompany.service.SpringData;
 import be.kdg.programming3.mycompany.domain.Developer;
 import be.kdg.programming3.mycompany.domain.Game;
 import be.kdg.programming3.mycompany.domain.GameGenre;
+import be.kdg.programming3.mycompany.domain.Platform;
 import be.kdg.programming3.mycompany.exception.DuplicateGameNameException;
 import be.kdg.programming3.mycompany.repository.SpringData.DeveloperRepository;
 import be.kdg.programming3.mycompany.repository.SpringData.GameDeveloperRepository;
@@ -119,20 +120,35 @@ public class GameServiceSpringDataImpl implements GameService {
         return gameRepository.findGamesByDeveloperName(developerName);
     }
 
-    // ✅ These 3 were MISSING and are required by your GameService interface:
 
     @Override
     public List<Developer> getAllDevelopers() {
-        return developerRepository.findAll(); // Assuming you use Spring Data
+        return developerRepository.findAll();
     }
 
     @Override
     public List<Developer> getDevelopersByIds(List<Integer> ids) {
-        return developerRepository.findAllById(ids); // Spring Data again
+        return developerRepository.findAllById(ids);
     }
 
     @Override
     public List<Developer> getDevelopersByGameId(int gameId) {
         return gameDeveloperRepository.getDevelopersByGameId(gameId);
     }
+
+    @Override
+    public List<Platform> getAllPlatforms() {
+        return gameRepository.findAll().stream()
+                .flatMap(game -> game.getPlatforms().stream())
+                .distinct()
+                .toList();
+    }
+
+    @Override
+    public List<Platform> getPlatformsByIds(List<Integer> ids) {
+        return getAllPlatforms().stream()
+                .filter(platform -> ids.contains(platform.getId()))
+                .toList();
+    }
+
 }
