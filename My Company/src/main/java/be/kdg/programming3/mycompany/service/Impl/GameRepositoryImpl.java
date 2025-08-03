@@ -63,4 +63,21 @@ public class GameRepositoryImpl implements GameRepository {
                 .toList();
     }
 
+    @Override
+    public List<Game> getGamesByIds(List<Integer> ids) {
+        if (ids == null || ids.isEmpty()) return List.of();
+
+        return dataFactory.getGames().stream()
+                .filter(game -> ids.contains(game.getId()))
+                .toList();
+    }
+
+    @Override
+    public List<Game> findGamesByDeveloperName(String developerName) {
+        return dataFactory.getGames().stream()
+                .filter(game -> game.getDevelopers().stream()
+                        .anyMatch(dev -> dev.getName().toLowerCase().contains(developerName.toLowerCase())))
+                .toList();
+    }
+
 }

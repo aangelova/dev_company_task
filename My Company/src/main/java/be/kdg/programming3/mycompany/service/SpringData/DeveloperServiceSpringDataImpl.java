@@ -98,4 +98,15 @@ public class DeveloperServiceSpringDataImpl implements DeveloperService {
     public List<Developer> searchDevelopersByCountry(String country) {
         return developerRepository.findByCountryContainingIgnoreCase(country);
     }
+
+    @Override
+    public List<Game> getAllGames() {
+        return gameRepository.findAll();
+    }
+
+    @Override
+    public List<Game> getGamesByIds(List<Integer> ids) {
+        return gameRepository.findAllById(ids);
+    }
+
 }

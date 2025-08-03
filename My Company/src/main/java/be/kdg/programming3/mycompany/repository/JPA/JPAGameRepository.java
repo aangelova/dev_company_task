@@ -86,4 +86,27 @@ public class JPAGameRepository implements GameRepository {
                 .getResultList();
     }
 
+    @Override
+    public List<Game> getGamesByIds(List<Integer> ids) {
+        if (ids == null || ids.isEmpty()) return List.of();
+
+        return entityManager.createQuery(
+                        "SELECT g FROM Game g WHERE g.id IN :ids", Game.class)
+                .setParameter("ids", ids)
+                .getResultList();
+    }
+
+
+    @Override
+    public List<Game> findGamesByDeveloperName(String developerName) {
+        return entityManager.createQuery("""
+        SELECT g FROM Game g
+        JOIN g.developers d
+        WHERE LOWER(d.name) LIKE LOWER(CONCAT('%', :developerName, '%'))
+        """, Game.class)
+                .setParameter("developerName", developerName)
+                .getResultList();
+    }
+
+
 }

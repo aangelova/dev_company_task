@@ -76,5 +76,16 @@ public class DeveloperJdbcRepository implements DeveloperRepository {
         return jdbcTemplate.query(sql, new DeveloperRowMapper(), country);
     }
 
+    @Override
+    public List<Developer> getDevelopersByIds(List<Integer> ids) {
+        if (ids == null || ids.isEmpty()) return List.of();
+
+        // Create placeholders like (?, ?, ?)
+        String placeholders = String.join(",", ids.stream().map(id -> "?").toList());
+
+        String sql = "SELECT * FROM developer WHERE id IN (" + placeholders + ")";
+        return jdbcTemplate.query(sql, new DeveloperRowMapper(), ids.toArray());
+    }
+
 
 }

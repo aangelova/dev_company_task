@@ -124,7 +124,10 @@ public class Game {
     }
 
     public void addDeveloper(Developer developer) {
-        developers.add(developer);
+        if (!developers.contains(developer)) {
+            developers.add(developer);
+            developer.getGames().add(this);
+        }
     }
 
     @Override
@@ -132,4 +135,6 @@ public class Game {
         return String.format("Game{name='%s', releaseDate=%s, price=%.2f, genre=%s, developers=%s}",
                 name, releaseDate, price, genre, developers);
     }
+
+
 }

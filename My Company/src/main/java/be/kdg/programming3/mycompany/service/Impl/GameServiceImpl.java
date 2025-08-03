@@ -1,18 +1,21 @@
 package be.kdg.programming3.mycompany.service.Impl;
 
+import be.kdg.programming3.mycompany.domain.Developer;
 import be.kdg.programming3.mycompany.domain.Game;
 import be.kdg.programming3.mycompany.domain.GameGenre;
 import be.kdg.programming3.mycompany.exception.DuplicateGameNameException;
+import be.kdg.programming3.mycompany.repository.DeveloperRepository;
 import be.kdg.programming3.mycompany.repository.GameDeveloperRepository;
 import be.kdg.programming3.mycompany.repository.GameRepository;
 import be.kdg.programming3.mycompany.service.GameService;
+
+import jakarta.persistence.EntityManager;
+import jakarta.persistence.PersistenceContext;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Service;
-
-import jakarta.persistence.EntityManager;
-import jakarta.persistence.PersistenceContext;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.List;
@@ -24,13 +27,17 @@ public class GameServiceImpl implements GameService {
 
     private final GameRepository gameRepository;
     private final GameDeveloperRepository gameDeveloperRepository;
+    private final DeveloperRepository developerRepository;
 
     @PersistenceContext
     private EntityManager entityManager;
 
-    public GameServiceImpl(GameRepository gameRepository, GameDeveloperRepository gameDeveloperRepository) {
+    public GameServiceImpl(GameRepository gameRepository,
+                           GameDeveloperRepository gameDeveloperRepository,
+                           DeveloperRepository developerRepository) {
         this.gameRepository = gameRepository;
         this.gameDeveloperRepository = gameDeveloperRepository;
+        this.developerRepository = developerRepository;
     }
 
     @Override
@@ -113,10 +120,31 @@ public class GameServiceImpl implements GameService {
         gameRepository.deleteGame(id);
     }
 
-
     @Override
     public List<Game> findGamesByName(String name) {
         return gameRepository.findByNameContainingIgnoreCase(name);
+    }
+
+    // 🔽 ADDED METHODS FOR DEVELOPERS 🔽
+
+    @Override
+    public List<Developer> getAllDevelopers() {
+        return developerRepository.getAllDevelopers();
+    }
+
+    @Override
+    public List<Developer> getDevelopersByIds(List<Integer> ids) {
+        return developerRepository.getDevelopersByIds(ids);
+    }
+
+    @Override
+    public List<Developer> getDevelopersByGameId(int gameId) {
+        return gameDeveloperRepository.getDevelopersByGameId(gameId);
+    }
+
+    @Override
+    public List<Game> findGamesByDeveloperName(String developerName) {
+        return gameRepository.findGamesByDeveloperName(developerName);
     }
 
 }

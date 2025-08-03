@@ -65,5 +65,14 @@ public class JPADeveloperRepository implements DeveloperRepository {
                 .getResultList();
     }
 
+    @Override
+    public List<Developer> getDevelopersByIds(List<Integer> ids) {
+        return entityManager.createQuery(
+                        "SELECT d FROM Developer d WHERE d.id IN :ids", Developer.class)
+                .setParameter("ids", ids)
+                .getResultList();
+    }
+
+
 
 }

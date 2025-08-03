@@ -5,9 +5,7 @@ import be.kdg.programming3.mycompany.domain.Game;
 import be.kdg.programming3.mycompany.presentation.session.SessionHistory;
 import be.kdg.programming3.mycompany.presentation.viewmodels.DeveloperViewModel;
 import be.kdg.programming3.mycompany.repository.GameDeveloperRepository;
-import be.kdg.programming3.mycompany.repository.SpringData.GameRepository;
 import be.kdg.programming3.mycompany.service.DeveloperService;
-
 import jakarta.validation.Valid;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -26,19 +24,16 @@ public class DeveloperController {
     private final DeveloperService developerService;
     private final SessionHistory sessionHistory;
     private final GameDeveloperRepository gameDeveloperRepository;
-    private final GameRepository gameRepository;
 
     @Autowired
     public DeveloperController(
             DeveloperService developerService,
             SessionHistory sessionHistory,
-            GameDeveloperRepository gameDeveloperRepository,
-            GameRepository gameRepository
+            GameDeveloperRepository gameDeveloperRepository
     ) {
         this.developerService = developerService;
         this.sessionHistory = sessionHistory;
         this.gameDeveloperRepository = gameDeveloperRepository;
-        this.gameRepository = gameRepository;
     }
 
     @GetMapping("/developers")
@@ -54,7 +49,7 @@ public class DeveloperController {
         logger.info("Opening developer form...");
         sessionHistory.addPage("Add Developer Form");
         model.addAttribute("developer", new DeveloperViewModel());
-        model.addAttribute("allGames", gameRepository.findAll());
+        model.addAttribute("allGames", developerService.getAllGames());
         return "devs/adddeveloper";
     }
 
@@ -66,7 +61,7 @@ public class DeveloperController {
 
         if (bindingResult.hasErrors()) {
             logger.warn("Validation failed for developer form: {}", bindingResult.getAllErrors());
-            model.addAttribute("allGames", gameRepository.findAll());
+            model.addAttribute("allGames", developerService.getAllGames());
             sessionHistory.addPage("Add Developer Form - Validation Errors");
             return "devs/adddeveloper";
         }
@@ -80,8 +75,8 @@ public class DeveloperController {
         List<Integer> gameIds = developerViewModel.getGameIds();
         logger.info("Selected game IDs: {}", gameIds);
 
-        List<Game> selectedGames = gameRepository.findAllById(gameIds);
-        logger.info("Fetched {} games from database", selectedGames.size());
+        List<Game> selectedGames = developerService.getGamesByIds(gameIds);
+        logger.info("Fetched {} games from service", selectedGames.size());
 
         for (Game game : selectedGames) {
             logger.debug("Adding game '{}' to developer '{}'", game.getName(), developer.getName());
@@ -100,7 +95,7 @@ public class DeveloperController {
         logger.info("Loading details for developer ID: {}", id);
 
         Developer developer = developerService.getDeveloperById(id);
-        List<Game> games = developer.getGames();
+        List<Game> games = developer.getGames(); // this part is still OK
 
         logger.info("Developer '{}' is associated with {} games", developer.getName(), games.size());
 

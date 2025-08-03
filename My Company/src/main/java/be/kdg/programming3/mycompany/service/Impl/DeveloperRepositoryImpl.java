@@ -59,4 +59,11 @@ public class DeveloperRepositoryImpl implements DeveloperRepository {
                 .toList();
     }
 
+    @Override
+    public List<Developer> getDevelopersByIds(List<Integer> ids) {
+        return dataFactory.getDevelopers().stream()
+                .filter(dev -> ids.contains(dev.getId()))
+                .toList();
+    }
+
 }

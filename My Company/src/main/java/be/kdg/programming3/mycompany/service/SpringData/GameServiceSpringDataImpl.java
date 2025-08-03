@@ -5,27 +5,33 @@ import be.kdg.programming3.mycompany.domain.Game;
 import be.kdg.programming3.mycompany.domain.GameGenre;
 import be.kdg.programming3.mycompany.exception.DuplicateGameNameException;
 import be.kdg.programming3.mycompany.repository.SpringData.DeveloperRepository;
+import be.kdg.programming3.mycompany.repository.SpringData.GameDeveloperRepository;
 import be.kdg.programming3.mycompany.repository.SpringData.GameRepository;
 import be.kdg.programming3.mycompany.service.GameService;
+
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.context.annotation.Profile;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
-import java.time.LocalDate;
 import java.util.List;
 
 @Service
 @Profile("springdata")
 public class GameServiceSpringDataImpl implements GameService {
     private static final Logger logger = LoggerFactory.getLogger(GameServiceSpringDataImpl.class);
+
     private final GameRepository gameRepository;
     private final DeveloperRepository developerRepository;
+    private final GameDeveloperRepository gameDeveloperRepository;
 
-    public GameServiceSpringDataImpl(GameRepository gameRepository, DeveloperRepository developerRepository) {
+    public GameServiceSpringDataImpl(GameRepository gameRepository,
+                                     DeveloperRepository developerRepository,
+                                     GameDeveloperRepository gameDeveloperRepository) {
         this.gameRepository = gameRepository;
         this.developerRepository = developerRepository;
+        this.gameDeveloperRepository = gameDeveloperRepository;
     }
 
     @Override
@@ -103,12 +109,30 @@ public class GameServiceSpringDataImpl implements GameService {
         gameRepository.deleteById(id);
     }
 
-
+    @Override
     public List<Game> findGamesByName(String name) {
         return gameRepository.findByNameContainingIgnoreCase(name);
     }
 
+    @Override
     public List<Game> findGamesByDeveloperName(String developerName) {
         return gameRepository.findGamesByDeveloperName(developerName);
+    }
+
+    // ✅ These 3 were MISSING and are required by your GameService interface:
+
+    @Override
+    public List<Developer> getAllDevelopers() {
+        return developerRepository.findAll(); // Assuming you use Spring Data
+    }
+
+    @Override
+    public List<Developer> getDevelopersByIds(List<Integer> ids) {
+        return developerRepository.findAllById(ids); // Spring Data again
+    }
+
+    @Override
+    public List<Developer> getDevelopersByGameId(int gameId) {
+        return gameDeveloperRepository.getDevelopersByGameId(gameId);
     }
 }

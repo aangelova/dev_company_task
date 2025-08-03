@@ -1,5 +1,6 @@
 package be.kdg.programming3.mycompany.service;
 
+import be.kdg.programming3.mycompany.domain.Developer;
 import be.kdg.programming3.mycompany.domain.Game;
 
 import java.util.List;
@@ -14,6 +15,12 @@ public interface GameService {
     void deleteGame(int id);
 
     List<Game> findGamesByName(String name);
+
+    List<Game> findGamesByDeveloperName(String developerName);
+
+    List<Developer> getAllDevelopers();
+    List<Developer> getDevelopersByIds(List<Integer> ids);
+    List<Developer> getDevelopersByGameId(int gameId);
 }
 
 

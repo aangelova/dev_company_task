@@ -90,4 +90,26 @@ public class GameJdbcRepository implements GameRepository {
         return jdbcTemplate.query(sql, new GameRowMapper(), name);
     }
 
+    @Override
+    public List<Game> getGamesByIds(List<Integer> ids) {
+        if (ids == null || ids.isEmpty()) return List.of();
+
+        String placeholders = String.join(",", ids.stream().map(id -> "?").toArray(String[]::new));
+        String sql = "SELECT * FROM game WHERE id IN (" + placeholders + ")";
+        return jdbcTemplate.query(sql, ids.toArray(), new GameRowMapper());
+    }
+
+    @Override
+    public List<Game> findGamesByDeveloperName(String developerName) {
+        String sql = """
+        SELECT g.* FROM game g
+        JOIN game_developer gd ON g.id = gd.game_id
+        JOIN developer d ON gd.developer_id = d.id
+        WHERE LOWER(d.name) LIKE LOWER(CONCAT('%', ?, '%'))
+    """;
+
+        return jdbcTemplate.query(sql, new GameRowMapper(), developerName);
+    }
+
+
 }

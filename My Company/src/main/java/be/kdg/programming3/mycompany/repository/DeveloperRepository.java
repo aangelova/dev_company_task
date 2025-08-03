@@ -13,4 +13,7 @@ public interface DeveloperRepository {
 
 
     List<Developer> findByCountryContainingIgnoreCase(String country);
+
+    List<Developer> getDevelopersByIds(List<Integer> ids);
+
 }
